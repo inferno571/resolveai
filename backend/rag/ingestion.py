@@ -14,8 +14,11 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 from uuid import uuid4
+from typing import TYPE_CHECKING
 
-import chromadb
+if TYPE_CHECKING:
+    import chromadb
+
 
 from config import get_settings
 from db.database import create_document, store_document_chunk
@@ -33,6 +36,7 @@ _chroma_client: chromadb.ClientAPI | None = None
 def get_chroma_client() -> chromadb.ClientAPI:
     """Get or create the persistent ChromaDB client."""
     global _chroma_client
+    import chromadb
     if _chroma_client is None:
         settings = get_settings()
         settings.chroma_path.mkdir(parents=True, exist_ok=True)

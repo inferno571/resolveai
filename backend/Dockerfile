@@ -19,7 +19,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
     chromadb>=0.5.0 \
     sentence-transformers>=3.0.0 \
     httpx>=0.27.0 \
-    google-genai>=1.0.0 \
     pydantic>=2.0.0 \
     pydantic-settings>=2.0.0 \
     python-dotenv>=1.0.0 \

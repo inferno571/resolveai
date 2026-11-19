@@ -6,12 +6,12 @@ Request/response schemas for the API and internal data transfer objects.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 from uuid import uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -32,7 +32,7 @@ class Outcome(str, Enum):
 
 class LLMProviderType(str, Enum):
     OLLAMA = "ollama"
-    GEMINI = "gemini"
+    OPENROUTER = "openrouter"
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -85,7 +85,7 @@ class DocumentMeta(BaseModel):
     source: str = ""
     url: str = ""
     chunk_count: int = 0
-    ingested_at: datetime = Field(default_factory=datetime.utcnow)
+    ingested_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 class RetrievedChunk(BaseModel):
@@ -118,6 +118,8 @@ class ResolutionStep(BaseModel):
     instruction: str
     code: Optional[str] = None
     warning: Optional[str] = None
+    expected: str = ""
+    evidence_ids: list[str] = Field(default_factory=list)
 
 
 class Citation(BaseModel):
@@ -126,6 +128,7 @@ class Citation(BaseModel):
     title: str
     url: str = ""
     relevant_text: str
+    id: str = ""
 
 
 class ResolveResponse(BaseModel):
@@ -169,10 +172,10 @@ class FeedbackRead(BaseModel):
 
 class ConfigUpdate(BaseModel):
     """Partial config update from admin panel."""
-    llm_provider: Optional[str] = None
+    llm_provider: Optional[LLMProviderType] = None
     ollama_model: Optional[str] = None
-    gemini_model: Optional[str] = None
-    gemini_api_key: Optional[str] = None
+    openrouter_model: Optional[str] = None
+    openrouter_api_key: Optional[SecretStr] = None
     cbr_weight_problem: Optional[float] = None
     cbr_weight_evidence: Optional[float] = None
     cbr_weight_entity: Optional[float] = None
@@ -185,7 +188,7 @@ class HealthStatus(BaseModel):
     status: str  # "healthy", "degraded", "unhealthy"
     ollama_connected: bool
     ollama_model_loaded: bool
-    gemini_configured: bool
+    openrouter_configured: bool
     chroma_documents: int
     casebase_size: int
     embedding_model: str

@@ -1,7 +1,7 @@
 """
 ResolveAI — Abstract LLM Provider
 
-Base class for all LLM backends (Ollama, Gemini, etc.)
+Base class for all LLM backends (Ollama, OpenRouter, etc.)
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ class LLMProvider(ABC):
 
     @abstractmethod
     def get_provider_name(self) -> str:
-        """Return the provider name (e.g., 'ollama', 'gemini')."""
+        """Return the provider name (e.g., 'ollama', 'openrouter')."""
         ...
 
     @abstractmethod

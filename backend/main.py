@@ -35,6 +35,10 @@ async def lifespan(app: FastAPI):
 
     # Initialize database
     init_db()
+    from db.lab import init_lab
+    from data.seed_loader import load_seed_cases
+    init_lab()
+    load_seed_cases()
     logger.info("✓ Database initialized")
 
     settings = get_settings()
@@ -54,7 +58,7 @@ app = FastAPI(
     title="ResolveAI",
     description=(
         "Explainable Technical Troubleshooting Assistant using "
-        "Hybrid RAG + CBR + Dual LLM (Ollama / Gemini)"
+        "Hybrid RAG + CBR + Dual LLM (Ollama / OpenRouter)"
     ),
     version="0.1.0",
     lifespan=lifespan,
@@ -73,6 +77,8 @@ app.add_middleware(
 
 # ── Mount Routers ──────────────────────────────────────────────────
 
+from api.routes.lab import router as lab_router, require_ta
+from fastapi import Depends
 from api.routes.resolve import router as resolve_router
 from api.routes.feedback import router as feedback_router
 from api.routes.cases import router as cases_router
@@ -83,10 +89,10 @@ app.include_router(resolve_router, prefix="/api", tags=["Resolution"])
 app.include_router(feedback_router, prefix="/api", tags=["Feedback"])
 app.include_router(cases_router, prefix="/api", tags=["Cases"])
 app.include_router(documents_router, prefix="/api", tags=["Documents"])
-app.include_router(admin_router, prefix="/api", tags=["Admin"])
+app.include_router(admin_router, prefix="/api", tags=["Admin"], dependencies=[Depends(require_ta)])
+app.include_router(lab_router, prefix="/api", tags=["Lab workspace"])
 
 
-@app.get("/", tags=["Health"])
 @app.get("/api/health", tags=["Health"])
 async def root():
     """Root endpoint — basic health check."""
@@ -99,6 +105,25 @@ async def root():
 
 
 # ── Run directly ──────────────────────────────────────────────────
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi import HTTPException
+
+web_root = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if (web_root / "index.html").is_file():
+    app.mount("/assets", StaticFiles(directory=web_root / "assets"), name="assets")
+
+    @app.get("/{page:path}", include_in_schema=False)
+    def workspace(page: str):
+        if page.startswith("api/"):
+            raise HTTPException(404)
+        if page == "favicon.svg":
+            return FileResponse(web_root / "favicon.svg")
+        return FileResponse(web_root / "index.html")
+else:
+    app.add_api_route("/", root, methods=["GET"])
 
 if __name__ == "__main__":
     import uvicorn

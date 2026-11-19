@@ -122,7 +122,7 @@ def create_demo_document():
         "ResolveAI solves this by combining three brains:\n"
         "1. RAG (The Official Rulebook) — It pulls exact paragraphs from official documentation manuals.\n"
         "2. CBR (The Senior Developer's Memory) — It searches a database of real, previously solved tickets to see how humans fixed it before.\n"
-        "3. Gemini 3.8 Flash (The Explainer) — It takes the manual + the past fix, and writes out a safe, 4-step checklist with exact commands and proof citations.\n\n"
+        "3. Nemotron 3 Ultra (The Explainer) — It takes the manual + the past fix, and writes out a safe, 4-step checklist with exact commands and proof citations.\n\n"
         "Plus, whenever a developer clicks 'Yes, Resolved', our system remembers that fix and learns for future students!\"",
         title="EXACT WORDS TO SAY TO YOUR TEACHER",
         color_hex="F48225",
@@ -156,7 +156,7 @@ def create_demo_document():
     rows_data = [
         ("RAG (Manuals)", "The Official Workshop Manual", "Gives the official theoretical rules and flags (e.g. how pip works)."),
         ("CBR (Casebase)", "The Senior Mechanic's Memory", "Remembers: 'Oh, 2 weeks ago a Windows laptop had this exact permission bug, and running in a venv fixed it!'"),
-        ("Gemini 3.8 Flash", "The Helpful Mechanic", "Explains the combined answer to the customer in simple, step-by-step instructions with no technical confusion.")
+        ("Nemotron 3 Ultra", "The Helpful Mechanic", "Explains the combined answer to the customer in simple, step-by-step instructions with no technical confusion.")
     ]
     for row_idx, data in enumerate(rows_data, 1):
         bg = "F8F9FA" if row_idx % 2 == 1 else "FFFFFF"
@@ -193,7 +193,7 @@ def create_demo_document():
 
         ("Step 4: Point out the AI Engine Controls",
          "Point to the 'Troubleshooting Engine & Model' box.\n"
-         "Say: 'We have Google Gemini 3.8 Flash active in cloud mode, or we can switch to local offline Ollama. We also have full ablation modes (Hybrid, RAG only, CBR only, LLM baseline) for academic testing.'"),
+         "Say: 'We have NVIDIA Nemotron 3 Ultra via OpenRouter active in cloud mode, or we can switch to local offline Ollama. We also have full ablation modes (Hybrid, RAG only, CBR only, LLM baseline) for academic testing.'"),
 
         ("Step 5: Click 'Post Your Question / Get Resolution'",
          "Click the blue button. In 2-3 seconds, the Resolution page opens.\n"
@@ -213,7 +213,7 @@ def create_demo_document():
 
         ("Step 8: Click 'Admin & Metrics'",
          "Click 'Admin & Metrics' in the left sidebar.\n"
-         "Say: 'Here is our Admin dashboard. It shows our live system health, 179 indexed documentation chunks in ChromaDB, the 4 CBR similarity weight sliders, and our live Gemini test latency.'")
+         "Say: 'Here is our Admin dashboard. It shows our live system health, 179 indexed documentation chunks in ChromaDB, the 4 CBR similarity weight sliders, and our live OpenRouter test latency.'")
     ]
 
     for title, desc in steps:
@@ -258,7 +258,7 @@ def create_demo_document():
          "Answer: \"No Sir, ResolveAI has zero cloud database cost. We use local persistent SQLite with FTS5 full-text search for cases and BM25, and local ChromaDB for dense vector storage.\""),
 
         ("Q5: What LLM are you using?",
-         "Answer: \"We use a dual architecture: in production we connect to Google's latest Gemini 3.8 Flash via API for sub-second responses, but the code also includes a 100% local offline provider using Ollama running Qwen3 4B for offline lab demonstrations.\""),
+         "Answer: \"We use a dual architecture: in production we connect to NVIDIA Nemotron 3 Ultra through OpenRouter's free API, but the code also includes a 100% local offline provider using Ollama running Qwen3 4B for offline lab demonstrations.\""),
 
         ("Q6: What is your novel contribution compared to the research paper?",
          "Answer: \"The research paper only did Retrieve and a loose Reuse step. They had no human revision and no retention loop. ResolveAI completes the full 4R loop by adding human-in-the-loop verified feedback with duplicate detection (cosine < 0.85), so our casebase actively grows over time.\"")

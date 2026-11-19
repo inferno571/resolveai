@@ -76,6 +76,8 @@ def retrieve_similar_cases(
     results: list[CaseSimilarityResult] = []
 
     for case in candidates:
+        if case.verification_status != "verified":
+            continue
         try:
             result = compute_case_similarity(
                 query_text=query_text,

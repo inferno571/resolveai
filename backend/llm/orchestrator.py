@@ -22,7 +22,7 @@ from db.models import (
     RetrievedChunk,
 )
 from llm.base import LLMProvider
-from llm.gemini_provider import GeminiProvider
+from llm.openrouter_provider import OpenRouterProvider
 from llm.ollama_provider import OllamaProvider
 
 logger = logging.getLogger(__name__)
@@ -52,7 +52,9 @@ You must respond in valid JSON with this exact structure:
             "step_number": 1,
             "instruction": "Clear description of what to do",
             "code": "optional command or code snippet",
-            "warning": "optional safety warning"
+            "warning": "optional safety warning",
+            "expected": "what successful output looks like",
+            "evidence_ids": ["use exact source labels such as D1 or C1; use an empty list if unsupported"]
         }
     ],
     "citations": [
@@ -93,7 +95,7 @@ def _build_prompt(
         sections.append("The following passages were retrieved from official documentation:")
         for i, chunk in enumerate(rag_chunks[:5], 1):
             sections.append(
-                f"\n### Document {i}: {chunk.title} (source: {chunk.source})"
+                f"\n### D{i}: {chunk.title} (source: {chunk.source})"
                 f"\nRelevance score: {chunk.score:.4f}"
                 f"\n{chunk.content[:800]}"
             )
@@ -105,7 +107,7 @@ def _build_prompt(
         for i, result in enumerate(similar_cases[:3], 1):
             c = result.case
             sections.append(
-                f"\n### Case {i} (similarity: {result.total_score:.4f})"
+                f"\n### C{i} (similarity: {result.total_score:.4f})"
                 f"\n- **Match reason:** {result.match_explanation}"
                 f"\n- **Problem:** {c.problem[:300]}"
                 f"\n- **Tool:** {c.tool} | **OS:** {c.operating_system}"
@@ -117,7 +119,7 @@ def _build_prompt(
     # ── Instructions ───────────────────────────────────────────
     sections.append("\n## YOUR TASK")
     sections.append(
-        "Based on the documentation evidence and similar cases above, "
+        "Using the available context, "
         "provide a diagnosis and step-by-step resolution. "
         "Respond in the JSON format specified in your system instructions."
     )
@@ -178,8 +180,8 @@ def get_provider(provider_name: str | None = None) -> LLMProvider:
     if provider_name not in _providers:
         if provider_name == "ollama":
             _providers[provider_name] = OllamaProvider()
-        elif provider_name == "gemini":
-            _providers[provider_name] = GeminiProvider()
+        elif provider_name == "openrouter":
+            _providers[provider_name] = OpenRouterProvider()
         else:
             raise ValueError(f"Unknown LLM provider: {provider_name}")
 
@@ -193,6 +195,14 @@ def reset_providers():
 
 # ── Main Orchestration Function ───────────────────────────────────
 
+BASELINE_PROMPT = (
+    "Use your general troubleshooting knowledge to diagnose this coding issue. "
+    "Include specific checks, commands, expected output, and uncertainty where appropriate. "
+    "No external material was supplied. Leave citations and evidence_ids empty. "
+    "Explain any risks of a proposed change.\n\nOUTPUT FORMAT:\n"
+    + SYSTEM_PROMPT.split("OUTPUT FORMAT:", 1)[1]
+)
+
 async def generate_resolution(
     query_id: str,
     problem: str,
@@ -202,6 +212,7 @@ async def generate_resolution(
     rag_chunks: list[RetrievedChunk],
     similar_cases: list[CaseSimilarityResult],
     provider_name: str | None = None,
+    baseline: bool = False,
 ) -> ResolveResponse:
     """
     Generate a full resolution by:
@@ -227,13 +238,18 @@ async def generate_resolution(
     # Generate
     llm_response: LLMResponse = await provider.generate(
         prompt=prompt,
-        system_prompt=SYSTEM_PROMPT,
+        system_prompt=BASELINE_PROMPT if baseline else SYSTEM_PROMPT,
     )
 
     # Parse output
     parsed = _parse_llm_output(llm_response.content)
 
-    # Build response
+    # Keep source text and URLs tied to the material actually supplied to the model.
+    sources = [Citation(id=f"D{i}", source=c.source, title=c.title, url=c.url, relevant_text=c.content[:800])
+               for i,c in enumerate(rag_chunks[:5], 1)]
+    sources += [Citation(id=f"C{i}", source="Case reference", title=r.case.problem, url=r.case.source_url,
+                         relevant_text=r.case.verified_solution[:500]) for i,r in enumerate(similar_cases[:3], 1)]
+    source_ids = {s.id for s in sources}
     steps = []
     for step_data in parsed.get("steps", []):
         steps.append(ResolutionStep(
@@ -241,16 +257,12 @@ async def generate_resolution(
             instruction=step_data.get("instruction", ""),
             code=step_data.get("code"),
             warning=step_data.get("warning"),
+            expected=step_data.get("expected") or "",
+            evidence_ids=[i for i in (step_data.get("evidence_ids") or []) if isinstance(i,str) and i in source_ids],
         ))
 
-    citations = []
-    for cite_data in parsed.get("citations", []):
-        citations.append(Citation(
-            source=cite_data.get("source", ""),
-            title=cite_data.get("title", ""),
-            url=cite_data.get("url", ""),
-            relevant_text=cite_data.get("relevant_text", ""),
-        ))
+    used = {i for step in steps for i in step.evidence_ids}
+    citations = [source for source in sources if source.id in used]
 
     # Build retrieval metadata for transparency
     retrieval_metadata = {
@@ -292,5 +304,6 @@ async def generate_llm_only(
         operating_system=operating_system,
         rag_chunks=[],
         similar_cases=[],
+        baseline=True,
         provider_name=provider_name,
     )

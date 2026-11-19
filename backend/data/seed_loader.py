@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import get_settings
 from db.database import init_db, create_case, count_cases, count_document_chunks
 from db.models import CaseCreate
-from rag.ingestion import ingest_directory
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -80,6 +80,7 @@ def load_seed_documents():
         return
 
     logger.info(f"Ingesting documents from {docs_dir}...")
+    from rag.ingestion import ingest_directory
     docs = ingest_directory(docs_dir)
     logger.info(f"Ingested {len(docs)} documents ({count_document_chunks()} total chunks)")
 

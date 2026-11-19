@@ -1,102 +1,47 @@
 # ResolveAI
 
-> **Explainable Technical Troubleshooting Assistant Using Hybrid RAG, Case-Based Reasoning, and Dual LLMs**
+ResolveAI helps a coding lab keep the fixes that work on its machines. Students paste an error, run a diagnostic check and keep a shareable issue with their attempts. A teaching assistant can review the issue and publish a short solution for the next student.
 
-ResolveAI combines authoritative documentation (RAG) with reviewed, past-solved technical cases (CBR) and uses Google Gemini 3.8 Flash (or local Ollama Qwen) to generate cited, step-by-step troubleshooting solutions for developers.
+## Run the workspace
 
-Built for Major Project (Computer Science & Engineering) based on the research paper:  
-*"CBR-RAG: Case-Based Reasoning for Retrieval Augmented Generation in LLMs for Legal Question Answering"* (ArXiv: 2404.04302).
+On Windows, double-click **Start-ResolveAI.cmd** in the project folder. It installs any missing core dependencies, builds the web app and opens **http://127.0.0.1:8765**. The launcher displays the TA desk key. Keep the launcher window open while using the app. First-time setup needs Python 3.10+, Node 22.12+ and access to the package registries.
 
----
+For development, open two terminals:
 
-## Key Features
-
-- **Hybrid RAG:** Retrieves official manual passages using dense embeddings (`BAAI/bge-small-en-v1.5` in ChromaDB) and sparse lexical search (SQLite FTS5 / BM25) fused via Reciprocal Rank Fusion (RRF).
-- **Case-Based Reasoning (CBR):** Computes multi-field similarity across problem text ($0.40$), error logs ($0.25$), entity overlap ($0.20$), and environment ($0.15$).
-- **Complete 4R CBR Cycle:** Implements Retrieve, Reuse, Revise, and human-verified Retain with deduplication ($\text{sim} < 0.85$).
-- **Stack Overflow Inspired UI:** Authentic developer aesthetic featuring question formulation, vote counters, green accepted checkmarks, and cited evidence cards.
-- **Dual LLM Support:** Works online with Google Gemini 3.8 Flash (`gemini-flash-latest`) or 100% offline with local Ollama (`qwen3:4b`).
-- **Ablation Study Support:** Built-in evaluation modes (`full`, `rag_only`, `cbr_only`, `llm_only`).
-
----
-
-## Project Structure
-
-```text
-major project/
-├── backend/
-│   ├── api/routes/          # FastAPI endpoints (resolve, feedback, cases, admin)
-│   ├── cbr/                 # CBR similarity, entity extraction, retention
-│   ├── rag/                 # Chunker, embeddings, ingestion, hybrid retriever
-│   ├── llm/                 # Gemini 3.8 Flash & Ollama providers, orchestrator
-│   ├── db/                  # SQLite models, schema, and BM25 FTS5 indices
-│   ├── data/seed/           # Curated seed cases (JSON) and documentation manuals (MD)
-│   ├── config.py            # Central Pydantic settings & weights
-│   └── main.py              # FastAPI application entry point
-├── frontend/
-│   ├── src/
-│   │   ├── pages/           # ResolvePage, ResolutionPage, CasesPage, AdminPage
-│   │   ├── api.ts           # Central HTTP API client
-│   │   ├── App.tsx          # Stack Overflow top bar & left sidebar navigation
-│   │   └── index.css        # Stack Overflow design system & typography
-│   └── package.json
-├── PROJECT_EXPLAINER.md     # In-depth architectural & viva explainer
-├── docker-compose.yml       # Production container orchestration
-└── README.md
-```
-
----
-
-## Quick Start (Local Development)
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- (Optional) Ollama for local offline inference or a Google Gemini API Key
-
-### 1. Backend Setup
 ```bash
 cd backend
 python -m venv .venv
-source .venv/bin/activate    # On Windows: .venv\Scripts\activate
-
-# Install dependencies
-pip install -e .
-
-# Configure environment variables
-cp .env.example .env
-# Edit .env and set GEMINI_API_KEY if using Gemini Flash
-
-# Ingest seed cases and manuals into ChromaDB and SQLite
-python -m data.seed_loader
-
-# Start backend server
-uvicorn main:app --reload --port 8000
+# Activate .venv first. On Windows use .venv\Scripts\activate.
+pip install -r requirements-lab.txt
+uvicorn main:app --port 8000
 ```
-Backend API will run at `http://localhost:8000` (Swagger docs: `/docs`).
 
-### 2. Frontend Setup
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-Frontend will run at `http://localhost:5173`.
 
----
+The Vite dev server proxies API requests to port 8000. To see your local TA key, run `python launch_lab.py --show-key` in the backend environment. Set `LAB_TA_KEY` in the backend environment or .env for a shared installation. Point `SQLITE_DB_PATH` to durable storage there. The default launcher listens on the local machine. A shared lab deployment requires a network-accessible host. Docker Compose serves the web app on port 80 and persists data through the backend data mount.
 
-## Deployment Options
+## Walk through a lab issue
 
-### Docker Deployment
-```bash
-docker-compose up --build
-```
+1. On Diagnose, load **Python import error** and submit it.
+2. Run the displayed IDE and terminal checks. Paste their executable paths. The workspace gives a different next step when the paths match and when they differ.
+3. Record an attempt. Select **Worked for me** or **Ask a TA**. Both enter the review queue. Each issue link can be reopened in another tab.
+4. Open **TA desk**, enter the key and open the issue. Review the log and attempts. Write the public title and the exact fix before selecting **Approve for this lab**.
+5. Open a separate browser profile, submit the same import error and inspect **Why this step?**. The case now appears as a TA-approved fix. In **Lab fixes**, it is searchable alongside the reference guides.
 
-### Cloud Deployment
-- **Frontend:** Deploy `frontend/` to [Vercel](https://vercel.com) or [Netlify](https://netlify.com) (Build command: `npm run build`, Output directory: `dist`).
-- **Backend:** Deploy `backend/` to [Render](https://render.com), [Railway](https://railway.app), or any VPS with Python 3.10+. Set environment variable `GEMINI_API_KEY`.
+Issue links give read access to the log and attempts. Only the creating browser can update student progress. Clearing browser storage loses access to that browser’s history. Publication copies the TA’s title and solution and the environment into the shared library. Older saved diagnoses remain available at their original links with the fields previously recorded.
 
----
+## Diagnosis and evaluation
 
-## License
-MIT License.
+The ten built-in Python, pip and Git guides work without a model. Each check has an expected result and an exact guide passage. The 55 starter cases are reference material. Only a TA-reviewed issue receives the lab approval label.
+
+For an unfamiliar error, the workspace tries the configured model with manuals and similar cases. If inference is unavailable, it searches the case references and can hand the issue to a TA. To enable dense retrieval and model-backed comparisons, install the full stack in the backend environment with `pip install -r requirements.txt`, set `OPENROUTER_API_KEY` in `backend/.env` for the default `nvidia/nemotron-3-ultra-550b-a55b:free` model (or set `LLM_PROVIDER=ollama` for local inference) and run `python -m data.seed_loader`. Ollama requires the configured model to be installed and running. The embedding model is fetched at first use.
+
+**TA desk → Evaluation** runs the same prompt in four modes using one provider. Inspect the cited passages, reproduce the proposed fix and grade both the outcome and source support. The comparison reports run time and aggregates the reviewer’s grades for each provider in this browser. Unavailable runs show an error.
+
+## Verification
+
+Run `npm run build` and `npm run lint` in frontend. Run `python -m pytest tests` in backend with the development dependencies installed. The workflow tests cover every guide, saved links, different interpreter paths, owner permissions, concurrent approval, reuse by another student and filtering of invalid model citations. Ten additional checks reproduce errors in temporary Python and Git environments. The externally managed environment exercise uses a temporary marker file.

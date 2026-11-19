@@ -1,0 +1,254 @@
+[
+  {
+    "id": "interpreter",
+    "tool": "Python",
+    "title": "Package imports fail after installation",
+    "patterns": [
+      "modulenotfounderror",
+      "no module named"
+    ],
+    "diagnosis": "The IDE and the terminal may be using different Python installations. Compare their interpreter paths before reinstalling the package.",
+    "url": "https://docs.python.org/3/library/sys.html#sys.executable",
+    "steps": [
+      {
+        "instruction": "Run this in the IDE that shows the error.",
+        "code": "import sys\nprint(sys.executable)",
+        "expected": "An absolute path to the Python executable used by the IDE.",
+        "evidence": "Python exposes the current executable through sys.executable. Running this inside the IDE identifies the interpreter that actually attempted the import."
+      },
+      {
+        "instruction": "Run this in the terminal where you installed the package.",
+        "code": "python -c \"import sys; print(sys.executable)\"",
+        "expected": "Compare this path with the IDE output.",
+        "evidence": "A terminal command can resolve to another Python installation. Comparing both executable paths distinguishes an interpreter mismatch from a missing package in the same environment."
+      }
+    ]
+  },
+  {
+    "id": "repo",
+    "tool": "Git",
+    "title": "Git cannot find the repository",
+    "patterns": [
+      "not a git repository",
+      "not a git repo"
+    ],
+    "diagnosis": "Git cannot find a repository in the current directory or its parents.",
+    "url": "https://git-scm.com/docs/git-rev-parse",
+    "steps": [
+      {
+        "instruction": "Check whether the current directory is inside a working tree.",
+        "code": "git rev-parse --show-toplevel",
+        "expected": "Inside a working tree, Git prints its root directory.",
+        "evidence": "Git searches the current directory and its parents for a working tree. rev-parse --show-toplevel reports the root when one is found."
+      },
+      {
+        "instruction": "Open the cloned project folder in your terminal and repeat the check.",
+        "code": "git status",
+        "expected": "The output identifies the branch and working tree status.",
+        "evidence": "Changing to a directory inside the existing clone lets Git read its metadata. git status reports the branch and the state of that working tree."
+      }
+    ]
+  },
+  {
+    "id": "requirements",
+    "tool": "pip",
+    "title": "The requirements file cannot be found",
+    "patterns": [
+      "could not open requirements file",
+      "could not find requirements.txt"
+    ],
+    "diagnosis": "The requirements file path is resolved from your terminal's current folder.",
+    "url": "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+    "steps": [
+      {
+        "instruction": "Check the working directory and whether the file is there.",
+        "code": "python -c \"from pathlib import Path; print(Path.cwd()); print(Path('requirements.txt').is_file())\"",
+        "expected": "True means the file exists at the supplied location.",
+        "evidence": "A relative file name is interpreted from the working directory. Path.cwd and Path.is_file let you inspect both assumptions independently."
+      },
+      {
+        "instruction": "Open the folder containing the project's requirements file and install from there.",
+        "code": "python -m pip install -r requirements.txt",
+        "expected": "pip reads the file and reports installation results.",
+        "evidence": "The -r option reads package requirements from the supplied file path. Run pip from the file’s directory or pass its actual path."
+      }
+    ]
+  },
+  {
+    "id": "git-identity",
+    "tool": "Git",
+    "title": "Git needs an author identity",
+    "patterns": [
+      "author identity unknown",
+      "please tell me who you are",
+      "unable to auto-detect email address"
+    ],
+    "diagnosis": "Git needs a name and email to record the commit author.",
+    "url": "https://git-scm.com/docs/git-config",
+    "steps": [
+      {
+        "instruction": "Inspect the author identity for this repository.",
+        "code": "git var GIT_AUTHOR_IDENT",
+        "expected": "A configured identity includes a name and email.",
+        "evidence": "Git constructs an author identity from configured name and email settings. git var GIT_AUTHOR_IDENT shows the identity it would use."
+      },
+      {
+        "instruction": "Set your name and email for this repository using your own details, then retry the commit.",
+        "code": "git config --local user.name \"Your Name\"\ngit config --local user.email \"you@example.com\"",
+        "expected": "Running git var GIT_AUTHOR_IDENT now shows your details.",
+        "evidence": "Repository-local identity settings are stored with that clone. They are appropriate on a shared machine where each project may have a different author."
+      }
+    ]
+  },
+  {
+    "id": "remote",
+    "tool": "Git",
+    "title": "The remote name is already in use",
+    "patterns": [
+      "remote origin already exists"
+    ],
+    "diagnosis": "This repository already has a remote named origin.",
+    "url": "https://git-scm.com/docs/git-remote",
+    "steps": [
+      {
+        "instruction": "Inspect its fetch and push URLs.",
+        "code": "git remote -v",
+        "expected": "A line beginning with origin shows its destination.",
+        "evidence": "Remote names are unique within a repository. git remote -v lists the URLs already assigned to those names."
+      },
+      {
+        "instruction": "If the URL already points to your project, continue using origin. If you need a second destination, give it a different remote name.",
+        "code": "git remote get-url origin",
+        "expected": "The reported URL identifies the existing destination.",
+        "evidence": "git remote get-url returns the current destination. An existing origin can be reused when it already points to the desired repository."
+      }
+    ]
+  },
+  {
+    "id": "upstream",
+    "tool": "Git",
+    "title": "The branch has no upstream",
+    "patterns": [
+      "has no upstream branch",
+      "no tracking information for the current branch"
+    ],
+    "diagnosis": "Your local branch has no configured tracking branch.",
+    "url": "https://git-scm.com/docs/git-push",
+    "steps": [
+      {
+        "instruction": "Inspect the branch and remote before publishing.",
+        "code": "git branch -vv\ngit remote -v",
+        "expected": "Check that the listed branch and destination are the ones you intend to use.",
+        "evidence": "git branch -vv displays tracking information for local branches. git remote -v identifies the destination separately."
+      },
+      {
+        "instruction": "If the remote branch already exists locally as origin/main, run git branch --set-upstream-to=origin/main (replace main with its name). If you intend to publish a new branch, use the command below.",
+        "code": "git push --set-upstream origin HEAD",
+        "expected": "Run git branch -vv again. It shows the remote tracking branch beside the local branch.",
+        "evidence": "An existing remote-tracking branch can be selected with git branch --set-upstream-to. For a new remote branch, --set-upstream records that relationship on a successful push. HEAD names the currently checked-out branch."
+      }
+    ]
+  },
+  {
+    "id": "venv",
+    "tool": "Python",
+    "title": "The system Python manages this environment",
+    "patterns": [
+      "externally-managed-environment",
+      "externally managed environment"
+    ],
+    "diagnosis": "The system Python is managed by the operating system. Create a project environment for your packages.",
+    "url": "https://docs.python.org/3/library/venv.html",
+    "steps": [
+      {
+        "instruction": "Create a virtual environment in your project directory.",
+        "code": "python3 -m venv .venv",
+        "expected": "A .venv directory appears in the project.",
+        "evidence": "An externally managed Python can refuse system-wide package changes. A virtual environment gives project packages a separate installation location."
+      },
+      {
+        "instruction": "On Linux or macOS, use that environment's Python for package operations.",
+        "code": ".venv/bin/python -m pip --version",
+        "expected": "The printed path points inside .venv.",
+        "evidence": "Invoking the environment’s Python executable directly selects its own packages and pip, even before shell activation."
+      }
+    ]
+  },
+  {
+    "id": "indent",
+    "tool": "Python",
+    "title": "Python found inconsistent indentation",
+    "patterns": [
+      "indentationerror",
+      "taberror",
+      "inconsistent use of tabs"
+    ],
+    "diagnosis": "Python could not interpret the indentation in a block.",
+    "url": "https://docs.python.org/3/reference/lexical_analysis.html#indentation",
+    "steps": [
+      {
+        "instruction": "Open the file at the line shown in the traceback. Turn on visible whitespace and inspect the preceding block.",
+        "code": "",
+        "expected": "The block opener and its indented statements are visible.",
+        "evidence": "Python uses leading whitespace to group statements. The parser can report a line adjacent to the indentation that caused the failure."
+      },
+      {
+        "instruction": "Use consistent spaces for the block, save the file, and run it again in the same interpreter.",
+        "code": "",
+        "expected": "Execution proceeds beyond the original indentation error.",
+        "evidence": "Statements in the same block must align consistently. A successful rerun past the reported line verifies that the parser accepted that block."
+      }
+    ]
+  },
+  {
+    "id": "json",
+    "tool": "Python",
+    "title": "A JSON file cannot be decoded",
+    "patterns": [
+      "jsondecodeerror",
+      "expecting property name enclosed in double quotes"
+    ],
+    "diagnosis": "The parser found invalid JSON. Its line and column point to the first token it could not read.",
+    "url": "https://docs.python.org/3/library/json.html",
+    "steps": [
+      {
+        "instruction": "Check the file with Python's JSON validator. Replace data.json with your file name.",
+        "code": "python -m json.tool data.json",
+        "expected": "Invalid JSON produces a line and column number.",
+        "evidence": "JSON requires double quotes around object keys and has its own syntax for separators. The JSON validator reports where parsing first fails."
+      },
+      {
+        "instruction": "Correct the identified JSON syntax and rerun the validator.",
+        "code": "python -m json.tool data.json",
+        "expected": "The command prints formatted JSON when the input parses.",
+        "evidence": "The json.tool module parses its input before formatting it. Formatted output confirms syntactic validity of that input."
+      }
+    ]
+  },
+  {
+    "id": "merge",
+    "tool": "Git",
+    "title": "Git found a merge conflict",
+    "patterns": [
+      "automatic merge failed",
+      "conflict (content)",
+      "unmerged paths"
+    ],
+    "diagnosis": "Two changes need a decision about which content to keep.",
+    "url": "https://git-scm.com/docs/git-merge",
+    "steps": [
+      {
+        "instruction": "List the affected paths.",
+        "code": "git diff --name-only --diff-filter=U",
+        "expected": "The output lists files with unresolved conflicts.",
+        "evidence": "Files with unmerged index entries still need a resolution. The U diff filter lists only those paths."
+      },
+      {
+        "instruction": "Open each file, resolve the marked sections, then stage the individual resolved files in your editor. Inspect the result.",
+        "code": "git diff --cached",
+        "expected": "The staged diff contains the change you intend to keep.",
+        "evidence": "Staging a resolved file records the chosen result in the index. The cached diff shows exactly what the next commit would contain."
+      }
+    ]
+  }
+]

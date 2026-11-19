@@ -43,14 +43,14 @@ async def health_check():
     except Exception:
         pass
 
-    # Check Gemini
-    gemini_configured = bool(settings.gemini_api_key)
+    # Check OpenRouter
+    openrouter_configured = bool(settings.openrouter_api_key)
 
     return HealthStatus(
-        status="healthy" if (ollama_model_loaded or gemini_configured) else "degraded",
+        status="healthy" if (ollama_model_loaded or openrouter_configured) else "degraded",
         ollama_connected=ollama_connected,
         ollama_model_loaded=ollama_model_loaded,
-        gemini_configured=gemini_configured,
+        openrouter_configured=openrouter_configured,
         chroma_documents=get_chroma_count(),
         casebase_size=count_cases(),
         embedding_model=settings.embedding_model,
@@ -65,8 +65,8 @@ async def get_config():
         "llm_provider": settings.llm_provider,
         "ollama_base_url": settings.ollama_base_url,
         "ollama_model": settings.ollama_model,
-        "gemini_model": settings.gemini_model,
-        "gemini_configured": bool(settings.gemini_api_key),
+        "openrouter_model": settings.openrouter_model,
+        "openrouter_configured": bool(settings.openrouter_api_key),
         "embedding_model": settings.embedding_model,
         "cbr_weights": settings.cbr_weights,
         "enable_reranker": settings.enable_reranker,
@@ -85,13 +85,13 @@ async def update_config(update: ConfigUpdate):
 
     updates = {}
     if update.llm_provider is not None:
-        updates["LLM_PROVIDER"] = update.llm_provider
+        updates["LLM_PROVIDER"] = update.llm_provider.value
     if update.ollama_model is not None:
         updates["OLLAMA_MODEL"] = update.ollama_model
-    if update.gemini_model is not None:
-        updates["GEMINI_MODEL"] = update.gemini_model
-    if update.gemini_api_key is not None:
-        updates["GEMINI_API_KEY"] = update.gemini_api_key
+    if update.openrouter_model is not None:
+        updates["OPENROUTER_MODEL"] = update.openrouter_model
+    if update.openrouter_api_key is not None:
+        updates["OPENROUTER_API_KEY"] = update.openrouter_api_key.get_secret_value()
     if update.cbr_weight_problem is not None:
         updates["CBR_WEIGHT_PROBLEM"] = str(update.cbr_weight_problem)
     if update.cbr_weight_evidence is not None:
@@ -131,7 +131,7 @@ async def update_config(update: ConfigUpdate):
     reload_settings()
     reset_providers()
 
-    return {"message": "Configuration updated", "updates": updates}
+    return {"message": "Configuration updated", "updates": {key: value for key, value in updates.items() if key != "OPENROUTER_API_KEY"}}
 
 
 @router.get("/admin/metrics", response_model=SystemMetrics)
@@ -150,18 +150,18 @@ async def get_metrics():
 
 
 @router.post("/admin/test-llm")
-async def test_llm(provider: str = "ollama"):
+async def test_llm(provider: str | None = None):
     """Test LLM connection with a simple prompt."""
     try:
         llm = get_provider(provider)
         response = await llm.generate(
             prompt="Say 'ResolveAI is working!' in one short sentence.",
             system_prompt="You are a helpful assistant. Respond briefly.",
-            max_tokens=50,
+            max_tokens=512,
         )
         return {
             "status": "success",
-            "provider": provider,
+            "provider": provider or get_settings().llm_provider,
             "model": llm.get_model_name(),
             "response": response.content,
             "latency_ms": response.latency_ms,
@@ -169,6 +169,6 @@ async def test_llm(provider: str = "ollama"):
     except Exception as e:
         return {
             "status": "error",
-            "provider": provider,
+            "provider": provider or get_settings().llm_provider,
             "error": str(e),
         }

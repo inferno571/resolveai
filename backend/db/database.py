@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 from uuid import uuid4
@@ -180,7 +180,7 @@ def create_case(case: CaseCreate) -> CaseRead:
     """Insert a new case into the casebase."""
     conn = get_connection()
     case_id = str(uuid4())
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None).isoformat(sep=" ")
     conn.execute(
         """INSERT INTO cases
            (id, problem, tool, operating_system, version, error_code,
@@ -297,7 +297,7 @@ def create_document(doc: DocumentMeta) -> DocumentMeta:
     conn.execute(
         """INSERT INTO documents (id, title, source, url, chunk_count, ingested_at)
            VALUES (?, ?, ?, ?, ?, ?)""",
-        (doc.id, doc.title, doc.source, doc.url, doc.chunk_count, doc.ingested_at),
+        (doc.id, doc.title, doc.source, doc.url, doc.chunk_count, doc.ingested_at.isoformat(sep=" ")),
     )
     conn.commit()
     conn.close()
@@ -414,7 +414,7 @@ def count_queries() -> int:
 def create_feedback(fb: FeedbackCreate) -> FeedbackRead:
     conn = get_connection()
     fb_id = str(uuid4())
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None).isoformat(sep=" ")
     conn.execute(
         """INSERT INTO feedback (id, query_id, resolved, corrected_solution, rating, created_at)
            VALUES (?, ?, ?, ?, ?, ?)""",

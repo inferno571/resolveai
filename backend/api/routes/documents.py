@@ -17,6 +17,9 @@ from rag.ingestion import ingest_text, ingest_file, delete_document_from_chroma
 
 logger = logging.getLogger(__name__)
 
+from fastapi import Depends
+from api.routes.lab import require_ta
+
 router = APIRouter()
 
 
@@ -27,7 +30,7 @@ async def get_documents():
     return [doc.model_dump() for doc in docs]
 
 
-@router.post("/documents/ingest")
+@router.post("/documents/ingest", dependencies=[Depends(require_ta)])
 async def ingest_document(
     file: UploadFile = File(None),
     title: str = Form(""),
@@ -92,7 +95,7 @@ async def ingest_document(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.delete("/documents/{doc_id}")
+@router.delete("/documents/{doc_id}", dependencies=[Depends(require_ta)])
 async def remove_document(doc_id: str):
     """Remove a document and its chunks from both ChromaDB and SQLite."""
     try:

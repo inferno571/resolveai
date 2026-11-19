@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,15 +25,15 @@ class Settings(BaseSettings):
     )
 
     # ── LLM Provider ───────────────────────────────────────────────
-    llm_provider: Literal["ollama", "gemini"] = "ollama"
+    llm_provider: Literal["ollama", "openrouter"] = "openrouter"
 
     # ── Ollama (Local LLM) ─────────────────────────────────────────
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:4b"
 
-    # ── Gemini API ─────────────────────────────────────────────────
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-flash-latest"
+    # ── OpenRouter API ─────────────────────────────────────────────────
+    openrouter_api_key: SecretStr = SecretStr("")
+    openrouter_model: str = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
     # ── Embeddings ─────────────────────────────────────────────────
     embedding_model: str = "BAAI/bge-small-en-v1.5"
@@ -55,6 +55,7 @@ class Settings(BaseSettings):
 
     # ── Optional Features ──────────────────────────────────────────
     enable_reranker: bool = False
+    lab_ta_key: str = ""
 
     # ── Derived helpers ────────────────────────────────────────────
     @property
@@ -73,6 +74,11 @@ class Settings(BaseSettings):
     @property
     def sqlite_path(self) -> Path:
         return Path(self.sqlite_db_path)
+
+    @field_validator("llm_provider", mode="before")
+    @classmethod
+    def migrate_hosted_provider(cls, value):
+        return "openrouter" if value == "gemini" else value
 
     @field_validator("cors_origins", mode="before")
     @classmethod

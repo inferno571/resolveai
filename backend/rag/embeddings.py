@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import logging
 from functools import lru_cache
-from typing import Union
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+
 
 from config import get_settings
 
@@ -22,6 +25,7 @@ logger = logging.getLogger(__name__)
 @lru_cache(maxsize=1)
 def _load_model() -> SentenceTransformer:
     """Load and cache the embedding model."""
+    from sentence_transformers import SentenceTransformer
     settings = get_settings()
     model_name = settings.embedding_model
     logger.info(f"Loading embedding model: {model_name}")
@@ -30,6 +34,7 @@ def _load_model() -> SentenceTransformer:
     return model
 
 
+@lru_cache(maxsize=1024)
 def embed_text(text: str) -> list[float]:
     """Embed a single text string → vector."""
     model = _load_model()

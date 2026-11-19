@@ -8,6 +8,7 @@ Reciprocal Rank Fusion (RRF) for the best of both worlds.
 from __future__ import annotations
 
 import logging
+import re
 from typing import Optional
 
 from db.database import search_chunks_bm25
@@ -55,10 +56,8 @@ def retrieve_dense(query: str, top_k: int = 10) -> list[RetrievedChunk]:
 def retrieve_sparse(query: str, top_k: int = 10) -> list[RetrievedChunk]:
     """Sparse retrieval using SQLite FTS5 / BM25."""
     # Clean query for FTS5 syntax (remove special chars)
-    clean_query = " ".join(
-        word for word in query.split()
-        if not any(c in word for c in "(){}[]\"'*")
-    )
+    terms = dict.fromkeys(re.findall(r"[a-z0-9_]{2,}", query.lower()))
+    clean_query = " OR ".join(f'"{term}"' for term in list(terms)[:50])
 
     if not clean_query.strip():
         return []
@@ -148,7 +147,11 @@ def retrieve_hybrid(
     """
     logger.info(f"Hybrid retrieval: query='{query[:80]}...' top_k={top_k}")
 
-    dense_results = retrieve_dense(query, top_k=dense_k)
+    try:
+        dense_results = retrieve_dense(query, top_k=dense_k)
+    except Exception as exc:
+        logger.warning("Dense lookup unavailable: %s", type(exc).__name__)
+        dense_results = []
     sparse_results = retrieve_sparse(query, top_k=sparse_k)
 
     logger.info(f"  Dense results: {len(dense_results)}, Sparse results: {len(sparse_results)}")

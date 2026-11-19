@@ -15,6 +15,9 @@ from db.database import (
 )
 from db.models import CaseCreate, CaseRead
 
+from fastapi import Depends
+from api.routes.lab import require_ta
+
 router = APIRouter()
 
 
@@ -56,13 +59,13 @@ async def get_case_by_id(case_id: str):
     return case
 
 
-@router.post("/cases", response_model=CaseRead)
+@router.post("/cases", response_model=CaseRead, dependencies=[Depends(require_ta)])
 async def add_case(case: CaseCreate):
     """Manually add a new case to the casebase."""
     return create_case(case)
 
 
-@router.delete("/cases/{case_id}")
+@router.delete("/cases/{case_id}", dependencies=[Depends(require_ta)])
 async def remove_case(case_id: str):
     """Delete a case from the casebase."""
     deleted = delete_case(case_id)

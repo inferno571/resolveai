@@ -96,9 +96,8 @@ class OllamaProvider(LLMProvider):
                 if response.status_code == 200:
                     data = response.json()
                     models = [m["name"] for m in data.get("models", [])]
-                    # Check if our model (or a variant) is loaded
-                    model_base = self.model.split(":")[0]
-                    return any(model_base in m for m in models)
+                    target = self.model if ":" in self.model else self.model + ":latest"
+                    return target in models or self.model in models
             return False
         except Exception:
             return False
