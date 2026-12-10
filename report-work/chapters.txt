@@ -1,0 +1,113 @@
+# Chapter 1. Introduction
+## 1.1 Background
+A student imports NumPy in an IDE and sees ModuleNotFoundError. In a terminal, pip reports that NumPy is already installed. Both observations can be correct if the IDE and the terminal use different Python environments. Asking the student to reinstall the package immediately risks changing the wrong environment. A more informative first step is to compare the two interpreter paths and then check the package in the environment that actually failed.
+ResolveAI was developed around this kind of decision. The student describes the symptom, the application retrieves relevant documentation, and the student can compare a proposed explanation with a local observation. For supported Windows issues, the desktop application can propose a specific reading and request permission to collect it. The report treats a retrieved passage, a model suggestion and a measurement as different kinds of evidence.
+## 1.2 Problem Definition and Objectives
+The engineering problem is to turn an incomplete symptom report into a small, inspectable diagnostic step. The application must remain useful when an external model is unavailable and must allow the student to control access to the PC. Four objectives provide concrete acceptance criteria.
+@Table 1.1  Project objectives and acceptance criteria
+ID | Objective | Acceptance criterion
+O1 | Find relevant documentation | Return the designated section within the first three results for at least 9 of 12 fixed queries.
+O2 | Control desktop reads | Planning performs zero measurements. One approved check produces one reading.
+O3 | Support offline lab work | Each of four lab samples retrieves a relevant reference from its selected workspace.
+O4 | Respect model choice | A selected route uses one provider. An unknown model selection is rejected.
+The retrieval threshold is an engineering acceptance criterion for this report. The benchmark is small and project-authored. Meeting the criterion does not establish classroom effectiveness.
+===
+## 1.3 Social and Environmental Relevance
+A learner can verify an explanation by reading the cited section and repeating the relevant observation. This is particularly helpful in a shared lab where different machines may have different interpreters or tool paths. The educational value still depends on whether students understand and can repeat the diagnostic process. A supervised study would be needed to measure that outcome [1], [2].
+Local lookup also gives students a way to proceed during a network outage. Its index fits in the desktop application and requires neither a hosted vector database nor a local GPU. Cloud inference, screen sharing and microphone use remain optional. This design reduces the number of operations required for an offline lookup. Energy consumption and carbon emissions were not measured.
+## 1.4 Project Plan
+### 1.4.1 Work Breakdown Structure
+The work separates into four deliverables: a curated evidence collection, a diagnosis service, a permission-based desktop interface and an evaluation package. Each deliverable has an observable output. A source record has a stable identifier, a desktop check has an inspectable purpose, and a test records its expected outcome.
+### 1.4.2 Timeline
+@Table 1.2  Implementation sequence and review points
+Phase | Work package | Completion evidence
+1 | Define recurring lab failures and evidence | Six guided issues and a documented source manifest
+2 | Build retrieval and offline diagnosis | Searchable passages and repeatable workspace examples
+3 | Integrate the desktop and live interface | Approval card, registered Windows checks and session controls
+4 | Evaluate and package the prototype | Benchmark output, test suite and portable Windows archive
+The phases express the dependency order. They do not imply recorded dates or person-hours.
+===
+### 1.4.3 Roles and Responsibilities
+Saksham Sooden is the lead contributor. His responsibility spans the diagnostic workflow, the integration of desktop approval with the application, and overall delivery. The supporting work covers evidence preparation, workspace examples, verification and presentation of the results. The team-role annexure records the proposed individual division for sign-off.
+### 1.4.4 Challenges and Risk Management
+A symptom can match a guide while its proposed explanation is still wrong. For example, a missing import establishes failure to resolve a name, but does not establish which installation is missing it. ResolveAI shows the expected observation and source with the step. A vague report may instead lead to a request for more specific information.
+Local access introduces a second risk. A model may suggest an operation that is irrelevant or too broad. The desktop interface offers named diagnostic checks with defined inputs. A declined proposal returns control to the student, while a failed measurement is reported as a failure. Cloud availability is a separate dependency. The chosen provider can fail while offline evidence and manual checks remain accessible.
+## 1.5 Scope and Limitations
+The prototype covers programming, database, networks and digital electronics workspaces. The general coding guides focus on Python, pip and Git. Desktop checks cover selected Windows observations such as sound output, tool paths, disk space and memory. The browser build provides guidance and retrieval. Privileged desktop routes are registered only for the local desktop session.
+Local hardware readings describe one machine at one point in time. A simulated NAND gate, for example, can be investigated using the linked truth table, but the application does not measure signals on a physical circuit. Likewise, a Windows audio endpoint reading identifies the configured output. Only the listener can confirm that a tone is audible through the intended device.
+===
+# Chapter 2. Literature Survey
+## 2.1 Critical Review
+Kasneci et al. discuss how language models may support explanation and personalised feedback while introducing errors, access concerns and a need for human oversight [1]. For ResolveAI this leads to a specific requirement: the learner should be able to inspect the evidence behind a suggested step. A plausible explanation alone cannot establish what is installed on a particular computer.
+Lo’s rapid review of early ChatGPT research found that performance varied across educational tasks [2]. Yan et al. subsequently reviewed practical and ethical challenges across a broader set of educational applications [3]. These studies motivate separate evaluation of technical correctness, privacy and learning outcomes. The present evaluation addresses software behaviour and retrieval relevance. It does not measure changes in student achievement.
+Ji et al. survey hallucination in natural-language generation [4]. A system can generate a technically fluent explanation that departs from its source. ResolveAI therefore validates source identifiers against the passages supplied to the model. This protects attribution at the identifier level. A human must still judge whether the passage supports the specific advice.
+Lewis et al. combined a generative model with retrieved external passages [5]. Their learned retriever and large question-answering tasks differ from this application’s short, versioned manuals. Robertson and Zaragoza describe BM25 and how term frequency, document length and term rarity affect ranking [6]. Exact strings such as sys.executable and git remote get-url make a lexical baseline useful here. A paraphrase that omits the distinguishing identifier remains harder to retrieve.
+===
+## 2.2 Summary Table
+@Table 2.1  Comparison of research approaches and project implications
+Study | Method or evidence | Relevance and limitation
+Kasneci et al. [1] | Analysis of opportunities and risks in education | Motivates student oversight. It does not test ResolveAI or its Windows checks.
+Lo [2] | Rapid review of early education literature | Supports task-specific evaluation. The reviewed period was short.
+Yan et al. [3] | Scoping review of 118 papers | Identifies practical and ethical questions. Lab repair success is outside its scope.
+Ji et al. [4] | Survey of hallucination in generation | Motivates traceable citations. A valid citation alone does not prove an answer.
+Lewis et al. [5] | Learned retrieval with generation on knowledge tasks | Establishes a retrieval-conditioned approach. Its published accuracy cannot be transferred to this corpus.
+Robertson and Zaragoza [6] | Probabilistic retrieval framework | Explains term weighting and length normalisation. Lexical overlap can miss paraphrases.
+## 2.3 Identification of Research Gaps
+The practical gap is between general explanatory ability and knowledge of the student’s current machine. A reference can explain a system setting, but it cannot identify the endpoint currently selected by Windows. A local measurement can identify that endpoint, but it cannot determine whether the student intended to use it. The workflow needs both the observed state and the user’s interpretation.
+There is also a gap between passage relevance and successful repair. This report evaluates them separately. It measures whether a designated section was retrieved and verifies the behaviour of the permission workflow. It leaves repair success and time saved as questions for a future study.
+===
+# Chapter 3. System Design and Methodology
+## 3.1 Design Considerations
+The system must suit an existing Windows lab PC, a short exercise and a student who may be unfamiliar with the shell. Using the existing computer limits equipment costs. Text input and local manuals provide a path for users who have limited bandwidth or prefer not to use their microphone. Screen sharing is separately initiated because a shared window may contain coursework, names or account information.
+Institutional policy matters on managed machines. A student can choose local guidance when sharing a report with an external provider is inappropriate. Desktop checks use defined, read-oriented operations. The application does not confer administrator privileges. The student decides whether to execute a check and whether the resulting reading should be sent for interpretation.
+## 3.2 Methodology
+!architecture.png|Figure 3.1  Paths from a symptom report to a diagnostic response|16.2
+Figure 3.1 shows the two evidence paths. Documentation enters through the selected workspace and local index. Machine state enters through an approved check. The interface presents evidence with the next diagnostic step. Text generation is optional and uses the provider selected by the student.
+===
+## 3.2 Methodology (continued)
+The service first preserves the final exception in a chained traceback. For a supported general error it identifies eligible guides using signatures and aliases. It retrieves evidence from the configured document and sections for each authored step. A lab report follows a different path: passage search is restricted to the selected workspace, and up to four matches can accompany a model request. Source search in the interface returns up to three results.
+For desktop planning, the model may select a check from a catalogue. The server validates the selection. The interface identifies what the check reads and, where a PowerShell script is used, lets the user inspect it. Declining the proposal continues the report without a measurement. Approval invokes the selected implementation. An error or timeout is surfaced separately from a successful observation.
+## 3.3 Modelling
+For each passage d, the index counts terms in its text and counts its section title twice. The query contributes a set of distinct terms after tokenisation and stop-word removal. With N indexed passages, df(t) counts passages containing term t. The implementation uses the following quantities.
+=IDF(t) = ln[1 + (N − df(t) + 0.5) / (df(t) + 0.5)]     (3.1)
+=K(d) = 1.2 × [0.25 + 0.75 × length(d) / mean length]     (3.2)
+=Score(q,d) = Σ IDF(t) × 2.2 × f(t,d) / [f(t,d) + K(d)]     (3.3)
+The sum in (3.3) covers distinct query terms occurring in d. Here f(t,d) is the indexed frequency. The parameters correspond to k1 = 1.2 and b = 0.75 [6]. Passages below a score of 2 are discarded. Remaining results are ordered by descending score, with the passage identifier breaking ties. This score expresses lexical relevance, not a probability of repair.
+===
+## 3.4 Tool and Technique Selection
+@Table 3.1  Components and reasons for selection
+Component | Use in ResolveAI | Design trade-off
+Python and Flask | Expose diagnosis, source search and local APIs | Easy to inspect and test. The desktop build must package its Python runtime.
+React and TypeScript | Render the composer, evidence, permission and live views | Typed request and result shapes reduce UI ambiguity. The interface still depends on a browser engine.
+JSON snapshot and BM25 | Rank small, attributed passages in memory | Offline and reproducible. Paraphrases may outrank the intended reference.
+Windows APIs and PowerShell | Collect named observations after approval | Useful host access with bounded scope. Hardware and permissions vary across machines.
+Provider APIs and WebSocket | Optional text interpretation and interactive live sessions | Enables dialogue and screen context. Keys, access and network availability affect service.
+The desktop application opens a local interface in an Edge application window. Authentication uses a per-launch session token. The normal web deployment omits the desktop endpoints. Keeping the same user interface for both builds reduces duplication while allowing different access to the host.
+The source catalogue holds 203 passages from 30 references. Of these, 196 passages come from the Python, pip and Git snapshot. Seven additional notes link to upstream lab references. In the programming workspace, for example, GCC documentation explains why compiling with the -c option can succeed before linking fails. The database workspace instead searches SQLite and PostgreSQL notes.
+===
+# Chapter 4. Implementation and Testing
+## 4.1 Development Details
+The team represented each manual passage with an identifier, source document, section and URL. The index is built in memory at start-up. Lab notes use explicit workspace labels. A search for a foreign-key error in the database workspace can therefore retrieve the SQLite constraint note without competing with unrelated Git manual passages.
+For known coding errors the interface displays an instruction, the expected observation and a source under “Why this step?”. For a lab-specific request the user can also inspect passages matched to the report. When a model returns a source identifier, the backend resolves it only against the supplied evidence. An unknown identifier yields an AI-suggested step without a supporting local passage.
+!interface.png|Figure 4.1  Diagnose screen with the Live Troubleshooter entry point|16.5
+The desktop interface in Figure 4.1 allows manual text-model selection. The live panel accepts typed or spoken input and can share a user-selected window. Live check proposals require approval inside the session. The panel closes its live connection and stops media capture when the user leaves it.
+===
+## 4.2 Experimental Setup
+Verification used the Windows project environment and the bundled backend test suite. The test command was python -m pytest -q backend/tests. The retrieval command was python backend/tools/evaluate_retrieval.py. Both commands were rerun for this report against the current implementation. The suite completed 60 tests successfully. Duration varies by computer and was not used as a performance target.
+The fixed retrieval set contains twelve English questions with one target document and section per question. A hit requires the expected document identifier and the expected section substring. Queries run against the entire collection. Scope-specific regressions separately test the four lab workspaces. The fixed benchmark concentrates on Python, pip and Git, so its percentages cannot describe coverage of all four labs.
+## 4.3 Test Cases
+@Table 4.1  Representative inputs, expected outputs and verification
+Input or action | Expected output | Observed in verification
+SQLite foreign-key report, database lab | SQLite constraint note ranks first | Passed the scoped retrieval test.
+A proposed sound check | A permission card before a read | Planning test observed zero calls to measurement.
+Approve one proposed check | One reading for the chosen check | Test observed one call and returned the staged endpoint reading.
+Unknown check identifier | No command execution | Desktop API rejected the request with HTTP 422.
+Wrong session token or origin | No desktop access | Requests returned HTTP 403.
+Unsupported provider source ID | No fabricated citation | Result contained no attached passage for that step.
+The desktop and provider tests use controlled substitutes where deterministic behaviour is needed. A passing test of a mocked reading verifies the routing and display contract. It does not certify a physical speaker or a provider’s current uptime.
+===
+## 4.4 Safety Measures
+The desktop server binds to loopback. Its request checks compare the host and the per-launch session token, and desktop POST requests additionally require the local origin and JSON. These constraints reduce the circumstances in which a page can invoke desktop functions. The runner accepts a registered check identifier. Model text and text pasted into a report are not interpreted as a PowerShell program.
+!consent.png|Figure 4.2  Approval and measurement states for a desktop check|16.0
+For script-based checks the subprocess has a time limit and bounded output. The network check uses a fixed destination. The manual Python package probe asks the user to select a trusted local interpreter and validates the import name. The agent catalogue excludes that probe because the project interpreter must be chosen by its owner.
+Live screen sharing begins with the operating system’s window or display picker. The user can stop the stream, mute the microphone or end the session. A live check discloses that its result will be returned to the live provider. An optional text review has a separate send-reading control. Source search and offline guide lookup can be demonstrated without provider credentials.

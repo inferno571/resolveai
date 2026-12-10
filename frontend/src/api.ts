@@ -1,159 +1,29 @@
-import { useEffect, useState } from 'react'
-
-const configured = (import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '')
-  .trim()
-  .replace(/\/+$/, '')
-const base = configured
-  ? (configured.startsWith('/') || /^https?:\/\//i.test(configured)
-      ? configured
-      : 'https://' + configured
-    ).replace(/\/api$/, '') + '/api'
-  : '/api'
-
-function owner() {
-  let key = localStorage.getItem('resolveai.owner')
-  if (!key) {
-    key = Array.from(crypto.getRandomValues(new Uint8Array(24)), (n) =>
-      n.toString(16).padStart(2, '0'),
-    ).join('')
-    localStorage.setItem('resolveai.owner', key)
-  }
-  return key
+const launch = /^#desktop=([A-Za-z0-9_-]{32,})$/.exec(location.hash)
+if (launch && location.hostname === '127.0.0.1') {
+  sessionStorage.setItem('resolveai.session',launch[1])
+  history.replaceState(null,'','#diagnose')
 }
+const session = location.hostname === '127.0.0.1' && sessionStorage.getItem('resolveai.session')
+export const desktop = Boolean(session)
+const base = (session ? '/api' : import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '')
+const root = base.startsWith('/') || /^https?:\/\//.test(base) ? base : 'https://' + base
+const api = root.endsWith('/api') ? root : root + '/api'
 
-export function taKey() {
-  return sessionStorage.getItem('resolveai.ta') || ''
-}
-export function saveTA(key: string) {
-  if (key) sessionStorage.setItem('resolveai.ta', key)
-  else sessionStorage.removeItem('resolveai.ta')
-}
+export interface Passage { id: string; section: string; publisher: string; version: string; text: string; url: string }
+export interface Step { instruction: string; code: string; expected: string; evidence: string; reference: string; url: string; passages: Passage[] }
+export interface Guide { id: string; tool: string; title: string; diagnosis: string; steps: Step[] }
+interface LabCase { observed: string; outcome: string }
+export type Diagnosis = {model_used?: string; model_error?: string; lab_passages?: Passage[] | null} & ({ guide: null; title?: string; message: string } | { guide: Guide; mode: string; matched_line: string; case_key: string; related_case: LabCase | null })
+export interface Catalog { guide_count: number; model_available: boolean; openrouter_model: string; passage_count: number; documents: {title: string; url: string; publisher: string; version: string; passages: number; workspace:string; summary:string}[] }
 
-async function request<T>(path: string, data?: unknown, key?: string): Promise<T> {
-  const headers: Record<string, string> = { 'X-Lab-Owner': owner() }
-  if (key) headers['X-TA-Key'] = key
-  if (data !== undefined) headers['Content-Type'] = 'application/json'
-  const res = await fetch(base + path, {
-    headers,
-    method: data === undefined ? 'GET' : 'POST',
-    body: data === undefined ? undefined : JSON.stringify(data),
-  })
-  if (!res.ok) {
-    const message = (await res.json().catch(() => ({}))).detail
-    throw new Error(
-      typeof message === 'string'
-        ? message
-        : 'The request could not be completed. Check your input and try again.',
-    )
-  }
+export async function request<T>(path: string, body?: Record<string, unknown>): Promise<T> {
+  let res: Response
+  try {
+    const headers = new Headers()
+    if(session) headers.set('X-ResolveAI-Session',session)
+    if(body) headers.set('Content-Type','application/json')
+    res = await fetch(api + path,{method:body ? 'POST' : 'GET',headers,body:body ? JSON.stringify(body) : undefined})
+  } catch { throw new Error('Could not reach ResolveAI. Check that the launcher is running.') }
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || 'The request failed. Try again.')
   return res.json()
-}
-
-export interface Step {
-  step_number: number
-  instruction: string
-  expected: string
-  code?: string
-  warning?: string
-  evidence_ids: string[]
-}
-export interface Citation {
-  id: string
-  source: string
-  title: string
-  url?: string
-  relevant_text: string
-}
-export interface Resolution {
-  diagnosis: string
-  steps: Step[]
-  citations: Citation[]
-  warnings: string[]
-  llm_provider_used: string
-  retrieval_metadata?: { match_reason?: string }
-}
-export interface Summary {
-  issue_id: string
-  title: string
-  tool: string
-  os: string
-  status: string
-  updated_at: string
-}
-export interface Issue extends Summary {
-  problem_text: string
-  error_log: string
-  version: string
-  guide: string
-  editable: boolean
-  solution: string
-  resolution: Resolution
-  activity: { action: string; text: string; at: string }[]
-  followup: { ide?: string; terminal?: string; same?: boolean; advice?: string }
-}
-export interface Guide {
-  id: string
-  title: string
-  patterns: string[]
-  diagnosis: string
-  tool: string
-  url: string
-  steps: { instruction: string; code: string; expected: string }[]
-}
-export interface Fix {
-  id: string
-  title: string
-  solution: string
-  tool: string
-  os: string
-  version: string
-}
-export interface Reference extends Fix {
-  error_code: string
-  source_url: string
-}
-export interface Run {
-  response: Resolution
-  elapsed_ms: number
-}
-export const api = {
-  overview: () => request<{ guides: number; cases: number; approved: number }>('/lab/overview'),
-  create: (problem: string, operating_system: string, version: string) =>
-    request<Issue>('/issues', { problem, operating_system, version }),
-  mine: () => request<Summary[]>('/issues'),
-  issue: (id: string) => request<Issue>('/issues/' + encodeURIComponent(id)),
-  action: (id: string, action: string, text: string) =>
-    request<Issue>('/issues/' + id + '/actions', { action, text }),
-  paths: (id: string, ide: string, terminal: string) =>
-    request<Issue>('/issues/' + id + '/interpreter', { ide, terminal }),
-  guides: () => request<Guide[]>('/lab/guides'),
-  fixes: () => request<Fix[]>('/lab/fixes'),
-  references: () => request<Reference[]>('/lab/references'),
-  queue: (key: string) => request<Summary[]>('/lab/review', undefined, key),
-  approve: (id: string, title: string, solution: string) =>
-    request('/lab/review/' + id, { title, solution }, taKey()),
-  evaluate: (problem: string, mode: string, provider: string) =>
-    request<Run>('/lab/evaluate?' + new URLSearchParams({ mode, provider }), { problem }, taKey()),
-}
-
-export function useData<T>(get: () => Promise<T>, identity = '') {
-  const [state, set] = useState<{ data?: T; error?: string }>({})
-  const [revision, reload] = useState(0)
-  useEffect(() => {
-    let current = true
-    set({})
-    get()
-      .then((data) => {
-        if (current) set({ data })
-      })
-      .catch((e) => {
-        if (current) set({ error: e.message })
-      })
-    return () => {
-      current = false
-    }
-    // The identity includes every input to the request.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [identity, revision])
-  return { ...state, retry: () => reload((n) => n + 1), update: (data: T) => set({ data }) }
 }

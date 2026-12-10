@@ -1,0 +1,380 @@
+[
+  {
+    "id": "paths",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 1,
+    "title": "Files and working directories",
+    "tool": "python",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Read a text file from a data folder and report its line count.",
+    "examples": [
+      "My program cannot find data/input.txt when I launch it from the IDE.",
+      "How do I calculate shortest paths using Dijkstra?"
+    ],
+    "sections": [
+      {
+        "id": "relative",
+        "title": "Relative paths",
+        "text": "A relative file path is interpreted from the process working directory, not automatically from the directory containing the script. Before opening data/input.txt, print Path.cwd() and check Path(\"data/input.txt\").exists(). Keep the supplied data directory with your project.",
+        "hint": "Compare your working directory with the folder containing data/input.txt before changing the file name.",
+        "expected": "Path.exists() returns True for the intended input file."
+      },
+      {
+        "id": "portable",
+        "title": "Portable project paths",
+        "text": "Use pathlib.Path to join directories. When a script must locate data next to itself, derive a base directory from Path(__file__).resolve().parent. In a notebook, __file__ is unavailable; inspect Path.cwd() and use the notebook project folder instead.",
+        "hint": "First identify whether you are running a script or a notebook.",
+        "expected": "The resolved path points to the provided data file on your machine."
+      },
+      {
+        "id": "reading",
+        "title": "Reading and closing files",
+        "text": "Read text with an explicit encoding such as UTF-8 and a with block so the file is closed. Count lines by iterating over the file. An empty file has zero lines. Do not overwrite the supplied input file.",
+        "hint": "Check empty input and a one-line file separately.",
+        "expected": "The reported line count matches the fixture, including an empty file."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "FileNotFoundError for data/input.txt in an IDE",
+        "error_code": "FileNotFoundError",
+        "symptoms": "The terminal can read the file but the IDE cannot. The working directory differs.",
+        "attempted_steps": "Renamed the file; checked spelling.",
+        "verified_solution": "Print Path.cwd() in both runs. Configure the IDE working directory to the project root, then retry the same relative path.",
+        "supporting_evidence": "Relative paths are resolved from the working directory."
+      },
+      {
+        "problem": "NameError for __file__ in a notebook",
+        "error_code": "NameError",
+        "symptoms": "Path(__file__) raises NameError in Jupyter notebook.",
+        "attempted_steps": "Copied a script path expression into a notebook.",
+        "verified_solution": "Inspect Path.cwd() in the notebook and build a path from the notebook project folder. Use __file__ only inside a script.",
+        "supporting_evidence": "Notebooks do not define __file__ like script files do."
+      },
+      {
+        "problem": "A Windows file path contains unexpected escape characters",
+        "error_code": "SyntaxWarning",
+        "symptoms": "A backslash path includes an escape such as newline or tab.",
+        "attempted_steps": "Pasted a Windows path into a Python string.",
+        "verified_solution": "Use pathlib.Path with forward slashes or a correctly formed raw string, and print repr(path) before opening the file.",
+        "supporting_evidence": "Python string literals interpret backslash escapes."
+      }
+    ]
+  },
+  {
+    "id": "csv",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 2,
+    "title": "CSV data validation",
+    "tool": "python",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Read a student-score CSV, validate numeric marks, and calculate the mean of valid rows.",
+    "examples": [
+      "CSV DictReader raises KeyError for the name column although the header looks correct.",
+      "Why does adding CSV marks concatenate strings?"
+    ],
+    "sections": [
+      {
+        "id": "headers",
+        "title": "Inspect the CSV header",
+        "text": "csv.DictReader uses the first row as column names. The expected headers are name and mark. Inspect reader.fieldnames when a KeyError occurs; spelling, whitespace, a different delimiter, or an encoding marker can make the actual header differ. Do not silently discard a column mismatch.",
+        "hint": "Print repr(reader.fieldnames) before looking up name or mark.",
+        "expected": "The parsed field names match name and mark exactly."
+      },
+      {
+        "id": "numbers",
+        "title": "Validate numeric marks",
+        "text": "CSV values are strings. Convert a mark to float inside a try/except ValueError block. Count invalid rows separately. Keep marks between 0 and 100. Divide the total only by the number of valid rows; handle zero valid rows explicitly.",
+        "hint": "Inspect the type and content of a mark before adding it to the total.",
+        "expected": "Valid rows produce a numeric mean; invalid rows are reported; zero valid rows do not divide by zero."
+      },
+      {
+        "id": "dialect",
+        "title": "Delimiter and newline handling",
+        "text": "The sample fixture uses comma-separated columns. Open CSV files with newline=\"\" and the declared UTF-8 encoding. If the file actually uses semicolons, configure the delimiter explicitly after inspecting its header. Do not split CSV rows with str.split because quoted commas are valid field content.",
+        "hint": "Check whether the whole header was parsed as one field.",
+        "expected": "A quoted comma stays inside its field, and the header has two columns."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "CSV mark values concatenate instead of adding",
+        "error_code": "TypeError",
+        "symptoms": "Adding raw mark strings produces 8090 instead of a numeric sum.",
+        "attempted_steps": "Added row[\"mark\"] directly to a total.",
+        "verified_solution": "Convert validated mark values to float, accumulate a numeric total, and divide by valid-row count.",
+        "supporting_evidence": "CSV values are text until explicitly converted."
+      },
+      {
+        "problem": "CSV header is one name;mark field",
+        "error_code": "KeyError",
+        "symptoms": "DictReader reads the complete semicolon header as one field.",
+        "attempted_steps": "Looked up row[\"mark\"] with the default comma delimiter.",
+        "verified_solution": "Inspect fieldnames, then use the semicolon delimiter for this file and verify name and mark are separate columns.",
+        "supporting_evidence": "The delimiter must match the actual file."
+      },
+      {
+        "problem": "CSV with no valid numeric marks causes division by zero",
+        "error_code": "ZeroDivisionError",
+        "symptoms": "Every row is invalid and valid_count equals zero.",
+        "attempted_steps": "Divided the accumulated total by valid_count unconditionally.",
+        "verified_solution": "Check valid_count before computing a mean. Report that no valid marks were found when the count is zero.",
+        "supporting_evidence": "An empty valid set has no defined arithmetic mean."
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 3,
+    "title": "SQLite query parameters",
+    "tool": "python",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Create a local book catalogue and search it safely by author.",
+    "examples": [
+      "SQLite says incorrect number of bindings for a single author parameter.",
+      "My author name contains an apostrophe and the SQL query fails."
+    ],
+    "sections": [
+      {
+        "id": "parameters",
+        "title": "Use bound parameters",
+        "text": "Use a ? placeholder for each value and pass values as a separate tuple to cursor.execute. A one-element tuple needs a trailing comma: (author,). Do not construct SQL by concatenating a user-supplied author name.",
+        "hint": "Compare the number of ? placeholders with the number of supplied tuple elements.",
+        "expected": "The query accepts an author name containing an apostrophe."
+      },
+      {
+        "id": "transactions",
+        "title": "Commit changes",
+        "text": "INSERT, UPDATE and DELETE change a transaction. Commit successful changes before closing the connection, or use a connection context manager that commits on success and rolls back on error. A SELECT does not need a write commit.",
+        "hint": "Check whether the row remains after closing and reopening the database.",
+        "expected": "A successfully committed inserted row is visible in a new connection."
+      },
+      {
+        "id": "schema",
+        "title": "Check the database and schema",
+        "text": "Create a books table with id, title and author before querying it. A relative database filename may create a new empty database if run from a different working directory. Inspect the database path and table names when SQLite reports no such table.",
+        "hint": "Confirm which database file the process opened.",
+        "expected": "The books table exists in the database file used by the query."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "SQLite incorrect number of bindings for one author",
+        "error_code": "ProgrammingError",
+        "symptoms": "A string is supplied instead of a one-element tuple.",
+        "attempted_steps": "Passed (author) to execute.",
+        "verified_solution": "Pass (author,) as the parameter sequence for one ? placeholder. The comma creates the tuple.",
+        "supporting_evidence": "Strings are sequences too; a tuple contains the whole author value."
+      },
+      {
+        "problem": "SQLite query fails for an apostrophe in an author",
+        "error_code": "OperationalError",
+        "symptoms": "SQL assembled with string concatenation breaks on a quoted name.",
+        "attempted_steps": "Manually escaped some characters.",
+        "verified_solution": "Use WHERE author = ? and supply the author separately through execute parameters.",
+        "supporting_evidence": "Parameter binding separates data from SQL syntax."
+      },
+      {
+        "problem": "SQLite inserted books disappear after restart",
+        "error_code": "Missing row",
+        "symptoms": "The insert is visible in the current connection but absent after reopening.",
+        "attempted_steps": "Closed the connection without committing.",
+        "verified_solution": "Commit the successful transaction before closing; reopen the same database file and verify the book exists.",
+        "supporting_evidence": "Uncommitted writes are not durable."
+      }
+    ]
+  },
+  {
+    "id": "json",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 4,
+    "title": "JSON configuration files",
+    "tool": "python",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Load a JSON configuration and validate its required keys and value types.",
+    "examples": [
+      "JSONDecodeError says property names must use double quotes.",
+      "Why is a configuration key missing even though the JSON file parses?"
+    ],
+    "sections": [
+      {
+        "id": "syntax",
+        "title": "JSON syntax",
+        "text": "JSON object keys and string values use double quotes. Use true, false and null rather than Python True, False and None. Trailing commas are invalid. Run python -m json.tool config.json to locate a syntax error.",
+        "hint": "Inspect the reported line and column and check quotes and commas.",
+        "expected": "json.tool formats the document without a parsing error."
+      },
+      {
+        "id": "validation",
+        "title": "Validate keys and types",
+        "text": "Parsing proves syntax, not the application schema. Require host as a non-empty string and port as an integer from 1 to 65535. Report missing keys explicitly. Do not use a default silently when a required field is absent.",
+        "hint": "Check required keys after json.load succeeds.",
+        "expected": "Invalid or missing host and port values produce an understandable validation message."
+      },
+      {
+        "id": "encoding",
+        "title": "File reading",
+        "text": "Open config.json using UTF-8 and a with block. A FileNotFoundError concerns the file location, while JSONDecodeError concerns the file content. Distinguish those failures in error handling.",
+        "hint": "Separate loading the file from validating its parsed object.",
+        "expected": "A missing file and invalid JSON produce different messages."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "JSON single quoted keys fail to decode",
+        "error_code": "JSONDecodeError",
+        "symptoms": "A Python dictionary literal was saved as JSON text.",
+        "attempted_steps": "Used single quotes around host and port.",
+        "verified_solution": "Use double quotes for JSON keys and string values, then run python -m json.tool on the file.",
+        "supporting_evidence": "JSON syntax differs from Python literal syntax."
+      },
+      {
+        "problem": "JSON parses but port access raises KeyError",
+        "error_code": "KeyError",
+        "symptoms": "A configuration file lacks a required port key.",
+        "attempted_steps": "Assumed valid JSON always has the expected schema.",
+        "verified_solution": "Validate required keys before access and report the missing port field.",
+        "supporting_evidence": "Syntactic validity does not establish required fields."
+      },
+      {
+        "problem": "Port is a string in the loaded configuration",
+        "error_code": "TypeError",
+        "symptoms": "The JSON contains \"port\": \"8080\" but an integer is required.",
+        "attempted_steps": "Passed the string directly to code expecting an integer.",
+        "verified_solution": "Validate that port is an integer in range; correct the configuration to use a JSON number.",
+        "supporting_evidence": "Application schema requires an integer port."
+      }
+    ]
+  },
+  {
+    "id": "tests",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 5,
+    "title": "Boundary tests with pytest",
+    "tool": "python",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Test a function that returns the mean of a non-empty list of numeric values.",
+    "examples": [
+      "pytest reports no tests ran for my averages test file.",
+      "How should I test the empty list boundary case?"
+    ],
+    "sections": [
+      {
+        "id": "discovery",
+        "title": "Test discovery",
+        "text": "Name test files test_*.py or *_test.py and test functions test_*. Run python -m pytest from the project directory using the same interpreter as the project. Keep tests independent of execution order.",
+        "hint": "Check both the file name and the function name when no tests are collected.",
+        "expected": "pytest collects the expected test functions."
+      },
+      {
+        "id": "boundaries",
+        "title": "Boundary cases",
+        "text": "Test a single value, negative values, fractional means and an empty list. For this assignment, the function must raise ValueError on an empty list. Use pytest.raises(ValueError) to verify that contract.",
+        "hint": "State the required behaviour for an empty list before writing the assertion.",
+        "expected": "The empty-list test passes only when ValueError is raised."
+      },
+      {
+        "id": "floats",
+        "title": "Floating-point comparisons",
+        "text": "Floating-point arithmetic is approximate. Use pytest.approx for a fractional expected mean rather than relying on exact representation. A passing test is evidence for that input, not proof for every possible input.",
+        "hint": "Separate an algorithm error from a tiny representation difference.",
+        "expected": "The fractional-mean test accepts only an appropriately small numerical tolerance."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "pytest reports no tests ran",
+        "error_code": "No tests collected",
+        "symptoms": "The file is named checks.py and the function is named average_check.",
+        "attempted_steps": "Ran pytest repeatedly without changing names.",
+        "verified_solution": "Rename to test_average.py and test_average, then run python -m pytest from the project folder.",
+        "supporting_evidence": "pytest uses naming conventions for discovery."
+      },
+      {
+        "problem": "Empty list test expects the wrong exception",
+        "error_code": "ZeroDivisionError",
+        "symptoms": "The mean implementation divides by len(values) when values is empty.",
+        "attempted_steps": "Expected ValueError but received ZeroDivisionError.",
+        "verified_solution": "Check empty input explicitly and raise ValueError before calculating the mean; verify it with pytest.raises.",
+        "supporting_evidence": "The assignment specifies ValueError for an empty list."
+      },
+      {
+        "problem": "Fractional mean assertion fails at a tiny difference",
+        "error_code": "AssertionError",
+        "symptoms": "Floating-point result differs from the literal expectation in the last digits.",
+        "attempted_steps": "Used exact equality for decimal arithmetic.",
+        "verified_solution": "Use pytest.approx with a justified tolerance, while keeping a separate test for algorithmic mistakes.",
+        "supporting_evidence": "Floating-point results have finite precision."
+      }
+    ]
+  },
+  {
+    "id": "git",
+    "course": "Programming Lab \u00b7 demonstration pack",
+    "week": 6,
+    "title": "Git collaboration exercise",
+    "tool": "git",
+    "version": "sample-v1",
+    "sample": true,
+    "objective": "Work on separate branches, resolve a text conflict, and preserve both intended changes.",
+    "examples": [
+      "Git reports a merge conflict after two students edited the same line.",
+      "My push was rejected because the remote has new commits."
+    ],
+    "sections": [
+      {
+        "id": "conflict",
+        "title": "Resolve a content conflict",
+        "text": "Run git status and git diff --name-only --diff-filter=U to find unresolved files. Open each conflict, decide which changes to keep, remove conflict markers, and stage the resolved file. Inspect git diff --cached before completing the merge.",
+        "hint": "Identify the conflicting file before choosing a resolution.",
+        "expected": "No unresolved paths remain and the staged diff contains the intended combined change."
+      },
+      {
+        "id": "remote",
+        "title": "Synchronise before pushing",
+        "text": "A rejected push can mean the remote contains commits you lack. Fetch and inspect the remote changes first. Merge or rebase according to the course workflow, resolve conflicts, then push. Do not force-push over another student's work.",
+        "hint": "Inspect your branch and its upstream before retrying the push.",
+        "expected": "The push succeeds while preserving the other student's changes."
+      },
+      {
+        "id": "branches",
+        "title": "Keep work on the intended branch",
+        "text": "Use git branch --show-current and git status before committing. The working tree can carry uncommitted changes when switching branches. Commit a coherent change or deliberately stash it before switching where necessary.",
+        "hint": "Check both the branch name and the working tree.",
+        "expected": "The intended commit appears on the exercise branch."
+      }
+    ],
+    "cases": [
+      {
+        "problem": "Git content conflict after both students edit one line",
+        "error_code": "CONFLICT (content)",
+        "symptoms": "Automatic merge failed and the file contains conflict markers.",
+        "attempted_steps": "Tried another merge without resolving the first.",
+        "verified_solution": "Resolve each marked region, stage the chosen content, inspect the staged diff, and finish the merge.",
+        "supporting_evidence": "Git requires a human choice for conflicting content."
+      },
+      {
+        "problem": "Git push rejected because the remote contains new work",
+        "error_code": "rejected",
+        "symptoms": "Another student pushed commits that the local branch lacks.",
+        "attempted_steps": "Repeated git push.",
+        "verified_solution": "Fetch and inspect the remote changes, integrate them using the agreed workflow, resolve conflicts, then push without overwriting remote history.",
+        "supporting_evidence": "A non-fast-forward rejection protects remote work."
+      },
+      {
+        "problem": "A commit is about to be made on the wrong branch",
+        "error_code": "Wrong branch",
+        "symptoms": "git branch --show-current reports main instead of the exercise branch.",
+        "attempted_steps": "Edited files before checking the branch.",
+        "verified_solution": "Inspect git status and move the uncommitted work to the intended branch where safe; confirm the branch before committing.",
+        "supporting_evidence": "Uncommitted files and branch history are distinct."
+      }
+    ]
+  }
+]

@@ -1,0 +1,2150 @@
+{
+  "documents": [
+    {
+      "id": "py-library-sys",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "sys",
+      "url": "https://docs.python.org/3.12/library/sys.html",
+      "input_sha256": "8dc4beed7cfb7f6ff3c10cbb86f7dbe9ad2d1f7429619afc45165d32bad756f7"
+    },
+    {
+      "id": "py-library-sys_path_init",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html",
+      "input_sha256": "38e59d21ad8902434e998a00cdad1945c69208bde55462850fd50b8316bf6887"
+    },
+    {
+      "id": "py-library-venv",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "venv",
+      "url": "https://docs.python.org/3.12/library/venv.html",
+      "input_sha256": "54539907d49cbfe1f4366bc98be18121e8be9b50b6c78f579ce0922e86242ff0"
+    },
+    {
+      "id": "py-tutorial-venv",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html",
+      "input_sha256": "397fb54738c6477d8a53e275f7419e86e9b85e1389390b3cd3f6ee8a1c26ad59"
+    },
+    {
+      "id": "py-tutorial-modules",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "6. Modules",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html",
+      "input_sha256": "8b9c4d51721825ee749f6e943ca2693f30825f3c46210eb247a25294b79ffb74"
+    },
+    {
+      "id": "py-reference-import",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "5. The import system",
+      "url": "https://docs.python.org/3.12/reference/import.html",
+      "input_sha256": "8a6dfc7f2bd304a2153ff9594758998588a3cc03af2b4b01421fe91e33b85106"
+    },
+    {
+      "id": "py-library-importlib",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "importlib",
+      "url": "https://docs.python.org/3.12/library/importlib.html",
+      "input_sha256": "1f42521cc5e09a92b0b3df32e83c7d9cb54b959cde04b597a201a3a140add60f"
+    },
+    {
+      "id": "py-library-exceptions",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "Built-in Exceptions",
+      "url": "https://docs.python.org/3.12/library/exceptions.html",
+      "input_sha256": "573c5d9402b8350ed61f35779347a42c0afa2e3956c83cff656c456fcf88fb48"
+    },
+    {
+      "id": "py-reference-lexical_analysis",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "2. Lexical analysis",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html",
+      "input_sha256": "a20d180a985875fb901c448377e50cdf61e818df5430ff72fc2044883a79574a"
+    },
+    {
+      "id": "py-tutorial-errors",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "8. Errors and Exceptions",
+      "url": "https://docs.python.org/3.12/tutorial/errors.html",
+      "input_sha256": "180e1588cda8929d344dd35bb6dcd469ccf1b8ea5546d01661c21ba09c86fa90"
+    },
+    {
+      "id": "py-library-tabnanny",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "tabnanny",
+      "url": "https://docs.python.org/3.12/library/tabnanny.html",
+      "input_sha256": "2deddd6e65df8b3eab73c881abad9dbdc65178da94d6db40b93cd3423e5b73d3"
+    },
+    {
+      "id": "py-library-py_compile",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "py_compile",
+      "url": "https://docs.python.org/3.12/library/py_compile.html",
+      "input_sha256": "928e84302a95bbfa2075945648274003c22a343e1c9879b299621e959d67fb2a"
+    },
+    {
+      "id": "py-library-json",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "json",
+      "url": "https://docs.python.org/3.12/library/json.html",
+      "input_sha256": "e24c322109f343fa07d7843a3df190125609b42c0e476e34bbbcecad648ddacf"
+    },
+    {
+      "id": "py-library-pathlib",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "pathlib",
+      "url": "https://docs.python.org/3.12/library/pathlib.html",
+      "input_sha256": "af8ec9384b24f0c44a00d24bbe9748eed82cb6a776bcd07b93d4bd51c860650a"
+    },
+    {
+      "id": "py-library-os.path",
+      "publisher": "Python",
+      "version": "3.12.10",
+      "title": "os.path",
+      "url": "https://docs.python.org/3.12/library/os.path.html",
+      "input_sha256": "5b477f0e2f64b627c7d21c5e61a67b3db0c8c07921344e16911540ecc085c4c1"
+    },
+    {
+      "id": "git-rev-parse",
+      "publisher": "Git",
+      "version": "2.55.0.windows.4",
+      "title": "git-rev-parse",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "input_sha256": "5e96a303a8502f2305c6b846c3b2e7d123f30d543793a2938cbe68a0348ba16b"
+    },
+    {
+      "id": "git-status",
+      "publisher": "Git",
+      "version": "2.55.0.windows.4",
+      "title": "git-status",
+      "url": "https://git-scm.com/docs/git-status",
+      "input_sha256": "7c2e85cb957a03394070a9f9de3739259b999eb8a972453d9df29c4157dfd38c"
+    },
+    {
+      "id": "git-worktree",
+      "publisher": "Git",
+      "version": "2.55.0.windows.4",
+      "title": "git-worktree",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "input_sha256": "88ceb16b3e6c73495e67fb89b564b01ab13fba4c6ab5d87a72c87a517624b8f8"
+    },
+    {
+      "id": "git-remote",
+      "publisher": "Git",
+      "version": "2.55.0.windows.4",
+      "title": "git-remote",
+      "url": "https://git-scm.com/docs/git-remote",
+      "input_sha256": "825f13072488313705ca68d5f6b3a71a7a04cc8ea7a78f55d05498ececc8181f"
+    },
+    {
+      "id": "git-clone",
+      "publisher": "Git",
+      "version": "2.55.0.windows.4",
+      "title": "git-clone",
+      "url": "https://git-scm.com/docs/git-clone",
+      "input_sha256": "66fc538a07744f164cb3342579be44405ec4eaf0d3b686c4de1378f5599e3437"
+    },
+    {
+      "id": "pip-install",
+      "publisher": "pip",
+      "version": "25.0.1",
+      "title": "pip install",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "input_sha256": "95362b1621f315cec41b1322bbdda1ebfe3d79b95409ffe90227a6b75fa99746"
+    },
+    {
+      "id": "pip-show",
+      "publisher": "pip",
+      "version": "25.0.1",
+      "title": "pip show",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/",
+      "input_sha256": "40ddae3fd14af21a27062e5d76a1a3bf91f2d8027f40d106dd3ebfbb2efe6f5e"
+    },
+    {
+      "id": "pip-list",
+      "publisher": "pip",
+      "version": "25.0.1",
+      "title": "pip list",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "input_sha256": "0dbf393a21ebbb2591791990be1cab78e8727627d57c3f4eb3ae02392334ebef"
+    }
+  ],
+  "passages": [
+    {
+      "id": "py-library-sys-b091e6b4832e",
+      "document": "py-library-sys",
+      "section": "sys.executable",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.executable",
+      "text": "A string giving the absolute path of the executable binary for the Python interpreter, on systems where this makes sense. If Python is unable to retrieve the real path to its executable, sys.executable will be an empty string or None.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-70850eaa94b1",
+      "document": "py-library-sys",
+      "section": "sys.path",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.path",
+      "text": "A list of strings that specifies the search path for modules. Initialized from the environment variable PYTHONPATH, plus an installation-dependent default. By default, as initialized upon program startup, a potentially unsafe path is prepended to sys.path (before the entries inserted as a result of PYTHONPATH): python -m module command line: prepend the current working directory. python script.py command line: prepend the script’s directory. If it’s a symbolic link, resolve symbolic links. python -c code and python (REPL) command lines: prepend an empty string, which means the current working directory. To not prepend this potentially unsafe path, use the -P command line option or the PYTHONSAFEPATH environment variable.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-522f1b2e09f5",
+      "document": "py-library-sys",
+      "section": "sys.path",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.path",
+      "text": "A program is free to modify this list for its own purposes. Only strings should be added to sys.path; all other data types are ignored during import. See also Module site This describes how to use .pth files to extend sys.path.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-22979d71953d",
+      "document": "py-library-sys",
+      "section": "sys.prefix",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.prefix",
+      "text": "A string giving the site-specific directory prefix where the platform independent Python files are installed; on Unix, the default is /usr/local. This can be set at build time with the --prefix argument to the configure script. See Installation paths for derived paths. Note If a virtual environment is in effect, this value will be changed in site.py to point to the virtual environment. The value for the Python installation will still be available, via base_prefix.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-d533894f5ce7",
+      "document": "py-library-sys",
+      "section": "sys.base_prefix",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.base_prefix",
+      "text": "Set during Python startup, before site.py is run, to the same value as prefix. If not running in a virtual environment, the values will stay the same; if site.py finds that a virtual environment is in use, the values of prefix and exec_prefix will be changed to point to the virtual environment, whereas base_prefix and base_exec_prefix will remain pointing to the base Python installation (the one which the virtual environment was created from). Added in version 3.3.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-2c82d4e0993d",
+      "document": "py-library-sys",
+      "section": "sys.exec_prefix",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.exec_prefix",
+      "text": "A string giving the site-specific directory prefix where the platform-dependent Python files are installed; by default, this is also '/usr/local'. This can be set at build time with the --exec-prefix argument to the configure script. Specifically, all configuration files (e.g. the pyconfig.h header file) are installed in the directory exec_prefix/lib/pythonX.Y/config, and shared library modules are installed in exec_prefix/lib/pythonX.Y/lib-dynload, where X.Y is the version number of Python, for example 3.2. Note If a virtual environment is in effect, this value will be changed in site.py to point to the virtual environment. The value for the Python installation will still be available, via base_exec_prefix.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-feeb4e77628a",
+      "document": "py-library-sys",
+      "section": "sys.base_exec_prefix",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.base_exec_prefix",
+      "text": "Set during Python startup, before site.py is run, to the same value as exec_prefix. If not running in a virtual environment, the values will stay the same; if site.py finds that a virtual environment is in use, the values of prefix and exec_prefix will be changed to point to the virtual environment, whereas base_prefix and base_exec_prefix will remain pointing to the base Python installation (the one which the virtual environment was created from). Added in version 3.3.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys-a7b02b2179a8",
+      "document": "py-library-sys",
+      "section": "sys.modules",
+      "url": "https://docs.python.org/3.12/library/sys.html#sys.modules",
+      "text": "This is a dictionary that maps module names to modules which have already been loaded. This can be manipulated to force reloading of modules and other tricks. However, replacing the dictionary will not necessarily work as expected and deleting essential items from the dictionary may cause Python to fail. If you want to iterate over this global dictionary always use sys.modules.copy() or tuple(sys.modules) to avoid exceptions as its size may change during iteration as a side effect of code or activity in other threads.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-89964375ad69",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "A module search path is initialized when Python starts. This module search path may be accessed at sys.path. The first entry in the module search path is the directory that contains the input script, if there is one. Otherwise, the first entry is the current directory, which is the case when executing the interactive shell, a -c command, or -m module. The PYTHONPATH environment variable is often used to add directories to the search path. If this environment variable is found then the contents are added to the module search path. Note",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-b1524850bb65",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "PYTHONPATH will affect all installed Python versions/environments. Be wary of setting this in your shell profile or global environment variables. The site module offers more nuanced techniques as mentioned below. The next items added are the directories containing standard Python modules as well as any extension modules that these modules depend on. Extension modules are .pyd files on Windows and .so files on other platforms. The directory with the platform-independent Python modules is called prefix. The directory with the extension modules is called exec_prefix.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-f58d615a1830",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "The PYTHONHOME environment variable may be used to set the prefix and exec_prefix locations. Otherwise these directories are found by using the Python executable as a starting point and then looking for various ‘landmark’ files and directories. Note that any symbolic links are followed so the real Python executable location is used as the search starting point. The Python executable location is called home.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-8056fe7f6817",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "Once home is determined, the prefix directory is found by first looking for pythonmajorversionminorversion.zip (python311.zip). On Windows the zip archive is searched for in home and on Unix the archive is expected to be in lib. Note that the expected zip archive location is added to the module search path even if the archive does not exist. If no archive was found, Python on Windows will continue the search for prefix by looking for Lib\\os.py. Python on Unix will look for lib/pythonmajorversion.minorversion/os.py (lib/python3.11/os.py). On Windows prefix and exec_prefix are the same, however on other platforms lib/pythonmajorversion.minorversion/lib-dynload (lib/python3.11/lib-dynload) is searched for and used as an anchor for exec_prefix. On some platforms",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-bba052236513",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "lib may be lib64 or another value, see sys.platlibdir and PYTHONPLATLIBDIR. Once found, prefix and exec_prefix are available at sys.prefix and sys.exec_prefix respectively. Finally, the site module is processed and site-packages directories are added to the module search path. A common way to customize the search path is to create sitecustomize or usercustomize modules as described in the site module documentation. Note Certain command line options may further affect path calculations. See -E, -I, -s and -S for further details. If Python is run in a virtual environment (as described at Virtual Environments and Packages) then prefix and exec_prefix are specific to the virtual environment.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-a5a1c39d5f00",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "If a pyvenv.cfg file is found alongside the main executable, or in the directory one level above the executable, the following variations apply: If home is an absolute path and PYTHONHOME is not set, this path is used instead of the path to the main executable when deducing prefix and exec_prefix.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-ea9c94054569",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "To completely override sys.path create a ._pth file with the same name as the shared library or executable (python._pth or python311._pth). The shared library path is always known on Windows, however it may not be available on other platforms. In the ._pth file specify one line for each path to add to sys.path. The file based on the shared library name overrides the one based on the executable, which allows paths to be restricted for any program loading the runtime if desired.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-1dfa8605b768",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "When the file exists, all registry and environment variables are ignored, isolated mode is enabled, and site is not imported unless one line in the file specifies import site. Blank paths and lines starting with # are ignored. Each path may be absolute or relative to the location of the file. Import statements other than to site are not permitted, and arbitrary code cannot be specified. Note that .pth files (without leading underscore) will be processed normally by the site module when import site has been specified.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-sys_path_init-9073c2e83176",
+      "document": "py-library-sys_path_init",
+      "section": "The initialization of the sys.path module search path",
+      "url": "https://docs.python.org/3.12/library/sys_path_init.html#the-initialization-of-the-sys-path-module-search-path",
+      "text": "If Python is embedded within another application Py_InitializeFromConfig() and the PyConfig structure can be used to initialize Python. The path specific details are described at Python Path Configuration. Alternatively the older Py_SetPath() can be used to bypass the initialization of the module search path. See also Finding modules for detailed Windows notes. Using Python on Unix platforms for Unix details.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-e476e09ce271",
+      "document": "py-library-venv",
+      "section": "Creating virtual environments",
+      "url": "https://docs.python.org/3.12/library/venv.html#creating-virtual-environments",
+      "text": "Virtual environments are created by executing the venv module: This creates the target directory (including parent directories as needed) and places a pyvenv.cfg file in it with a home key pointing to the Python installation from which the command was run. It also creates a bin (or Scripts on Windows) subdirectory containing a copy or symlink of the Python executable (as appropriate for the platform or arguments used at environment creation time). It also creates a lib/pythonX.Y/site-packages subdirectory (on Windows, this is Libsite-packages). If an existing directory is specified, it will be re-used. Changed in version 3.5: The use of venv is now recommended for creating virtual environments.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-f44b2cb57792",
+      "document": "py-library-venv",
+      "section": "Creating virtual environments",
+      "url": "https://docs.python.org/3.12/library/venv.html#creating-virtual-environments",
+      "text": "Deprecated since version 3.6, removed in version 3.8: pyvenv was the recommended tool for creating virtual environments for Python 3.3 and 3.4, and replaced in 3.5 by executing venv directly. On Windows, invoke the venv command as follows: The command, if run with -h, will show the available options: Changed in version 3.4: Installs pip by default, added the --without-pip and --copies options. Changed in version 3.4: In earlier versions, if the target directory already existed, an error was raised, unless the --clear or --upgrade option was provided. Changed in version 3.9: Add --upgrade-deps option to upgrade pip + setuptools to the latest on PyPI.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-32a12c04c48f",
+      "document": "py-library-venv",
+      "section": "Creating virtual environments",
+      "url": "https://docs.python.org/3.12/library/venv.html#creating-virtual-environments",
+      "text": "Changed in version 3.12: setuptools is no longer a core venv dependency. Note While symlinks are supported on Windows, they are not recommended. Of particular note is that double-clicking python.exe in File Explorer will resolve the symlink eagerly and ignore the virtual environment. Note On Microsoft Windows, it may be required to enable the Activate.ps1 script by setting the execution policy for the user. You can do this by issuing the following PowerShell command: See About Execution Policies for more information. The created pyvenv.cfg file also includes the include-system-site-packages key, set to true if venv is run with the --system-site-packages option, false otherwise.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-23c0cd9f5d6a",
+      "document": "py-library-venv",
+      "section": "Creating virtual environments",
+      "url": "https://docs.python.org/3.12/library/venv.html#creating-virtual-environments",
+      "text": "Unless the --without-pip option is given, ensurepip will be invoked to bootstrap pip into the virtual environment. Multiple paths can be given to venv, in which case an identical virtual environment will be created, according to the given options, at each provided path.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-3858f185664f",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "When a Python interpreter is running from a virtual environment, sys.prefix and sys.exec_prefix point to the directories of the virtual environment, whereas sys.base_prefix and sys.base_exec_prefix point to those of the base Python used to create the environment. It is sufficient to check sys.prefix != sys.base_prefix to determine if the current interpreter is running from a virtual environment.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-5a9a4997ca9d",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "A virtual environment may be “activated” using a script in its binary directory (bin on POSIX; Scripts on Windows). This will prepend that directory to your PATH, so that running python will invoke the environment’s Python interpreter and you can run installed scripts without having to use their full path. The invocation of the activation script is platform-specific (<venv> must be replaced by the path to the directory containing the virtual environment): Platform Shell Command to activate virtual environment POSIX bash/zsh $ source <venv>/bin/activate fish $ source <venv>/bin/activate.fish csh/tcsh $ source <venv>/bin/activate.csh pwsh $ <venv>/bin/Activate.ps1 Windows cmd.exe C:\\> <venv>\\Scripts\\activate.bat PowerShell PS C:\\> <venv>\\Scripts\\Activate.ps1",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-35723b790a2b",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "Added in version 3.4: fish and csh activation scripts. Added in version 3.8: PowerShell activation scripts installed under POSIX for PowerShell Core support. You don’t specifically need to activate a virtual environment, as you can just specify the full path to that environment’s Python interpreter when invoking Python. Furthermore, all scripts installed in the environment should be runnable without activating it.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-7ffed74da945",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "In order to achieve this, scripts installed into virtual environments have a “shebang” line which points to the environment’s Python interpreter, #!/<path-to-venv>/bin/python. This means that the script will run with that interpreter regardless of the value of PATH. On Windows, “shebang” line processing is supported if you have the Python Launcher for Windows installed. Thus, double-clicking an installed script in a Windows Explorer window should run it with the correct interpreter without the environment needing to be activated or on the PATH.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-048799d5bd97",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "When a virtual environment has been activated, the VIRTUAL_ENV environment variable is set to the path of the environment. Since explicitly activating a virtual environment is not required to use it, VIRTUAL_ENV cannot be relied upon to determine whether a virtual environment is being used. Warning",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-c04fcbffa489",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "Because scripts installed in environments should not expect the environment to be activated, their shebang lines contain the absolute paths to their environment’s interpreters. Because of this, environments are inherently non-portable, in the general case. You should always have a simple means of recreating an environment (for example, if you have a requirements file requirements.txt, you can invoke pip install -r requirements.txt using the environment’s pip to install all of the packages needed by the environment). If for any reason you need to move the environment to a new location, you should recreate it at the desired location and delete the one at the old location. If you move an",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-venv-1137d4375f33",
+      "document": "py-library-venv",
+      "section": "How venvs work",
+      "url": "https://docs.python.org/3.12/library/venv.html#how-venvs-work",
+      "text": "environment because you moved a parent directory of it, you should recreate the environment in its new location. Otherwise, software installed into the environment may not work as expected. You can deactivate a virtual environment by typing deactivate in your shell. The exact mechanism is platform-specific and is an internal implementation detail (typically, a script or shell function will be used).",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-f37aa3841ef0",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "Python applications will often use packages and modules that don’t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library’s interface. This means it may not be possible for one Python installation to meet the requirements of every application. If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-3d2b10155bae",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "The solution for this problem is to create a virtual environment, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages. Different applications can then use different virtual environments. To resolve the earlier example of conflicting requirements, application A can have its own virtual environment with version 1.0 installed while application B has another virtual environment with version 2.0. If application B requires a library be upgraded to version 3.0, this will not affect application A’s environment.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-4ef62d6d73f0",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "The module used to create and manage virtual environments is called venv. venv will install the Python version from which the command was run (as reported by the --version option). For instance, executing the command with python3.12 will install version 3.12. To create a virtual environment, decide upon a directory where you want to place it, and run the venv module as a script with the directory path: This will create the tutorial-env directory if it doesn’t exist, and also create directories inside it containing a copy of the Python interpreter and various supporting files.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-913281160cb4",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "A common directory location for a virtual environment is .venv. This name keeps the directory typically hidden in your shell and thus out of the way while giving it a name that explains why the directory exists. It also prevents clashing with .env environment variable definition files that some tooling supports. Once you’ve created a virtual environment, you may activate it. On Windows, run: On Unix or MacOS, run: (This script is written for the bash shell. If you use the csh or fish shells, there are alternate activate.csh and activate.fish scripts you should use instead.)",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-279aeefe6def",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "Activating the virtual environment will change your shell’s prompt to show what virtual environment you’re using, and modify the environment so that running python will get you that particular version and installation of Python. For example: To deactivate a virtual environment, type: into the terminal. You can install, upgrade, and remove packages using a program called pip. By default pip will install packages from the Python Package Index. You can browse the Python Package Index by going to it in your web browser. pip has a number of subcommands: “install”, “uninstall”, “freeze”, etc. (Consult the Installing Python Modules guide for complete documentation for pip.)",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-b90c46cf3c43",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "You can install the latest version of a package by specifying a package’s name: You can also install a specific version of a package by giving the package name followed by == and the version number: If you re-run this command, pip will notice that the requested version is already installed and do nothing. You can supply a different version number to get that version, or you can run python -m pip install --upgrade to upgrade the package to the latest version: python -m pip uninstall followed by one or more package names will remove the packages from the virtual environment.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-bf010ee97c71",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "python -m pip show will display information about a particular package: python -m pip list will display all of the packages installed in the virtual environment: python -m pip freeze will produce a similar list of the installed packages, but the output uses the format that python -m pip install expects. A common convention is to put this list in a requirements.txt file: The requirements.txt can then be committed to version control and shipped as part of an application. Users can then install all the necessary packages with install -r:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-venv-bb07418de1bf",
+      "document": "py-tutorial-venv",
+      "section": "12. Virtual Environments and Packages",
+      "url": "https://docs.python.org/3.12/tutorial/venv.html#virtual-environments-and-packages",
+      "text": "pip has many more options. Consult the Installing Python Modules guide for complete documentation for pip. When you’ve written a package and want to make it available on the Python Package Index, consult the Python packaging user guide.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-32a8c1d70704",
+      "document": "py-tutorial-modules",
+      "section": "6.1.2. The Module Search Path",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#the-module-search-path",
+      "text": "When a module named spam is imported, the interpreter first searches for a built-in module with that name. These module names are listed in sys.builtin_module_names. If not found, it then searches for a file named spam.py in a list of directories given by the variable sys.path. sys.path is initialized from these locations: The directory containing the input script (or the current directory when no file is specified). PYTHONPATH (a list of directory names, with the same syntax as the shell variable PATH). The installation-dependent default (by convention including a site-packages directory, handled by the site module). More details are at The initialization of the sys.path module search path. Note",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-37da06b5b2df",
+      "document": "py-tutorial-modules",
+      "section": "6.1.2. The Module Search Path",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#the-module-search-path",
+      "text": "On file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path. After initialization, Python programs can modify sys.path. The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended. See section Standard Modules for more information.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-c51a0b1dcbb1",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Packages are a way of structuring Python’s module namespace by using “dotted module names”. For example, the module name A.B designates a submodule named B in a package named A. Just like the use of modules saves the authors of different modules from having to worry about each other’s global variable names, the use of dotted module names saves the authors of multi-module packages like NumPy or Pillow from having to worry about each other’s module names.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-603ccd237bb9",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Suppose you want to design a collection of modules (a “package”) for the uniform handling of sound files and sound data. There are many different sound file formats (usually recognized by their extension, for example: .wav, .aiff, .au), so you may need to create and maintain a growing collection of modules for the conversion between the various file formats. There are also many different operations you might want to perform on sound data (such as mixing, adding echo, applying an equalizer function, creating an artificial stereo effect), so in addition you will be writing a never-ending stream of modules to perform these operations. Here’s a possible structure for your package",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-a22ac7826306",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "(expressed in terms of a hierarchical filesystem): When importing the package, Python searches through the directories on sys.path looking for the package subdirectory. The __init__.py files are required to make Python treat directories containing the file as packages (unless using a namespace package, a relatively advanced feature). This prevents directories with a common name, such as string, from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, __init__.py can just be an empty file, but it can also execute initialization code for the package or set the __all__ variable, described later.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-6dc13851f60f",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Users of the package can import individual modules from the package, for example: This loads the submodule sound.effects.echo. It must be referenced with its full name. An alternative way of importing the submodule is: This also loads the submodule echo, and makes it available without its package prefix, so it can be used as follows: Yet another variation is to import the desired function or variable directly: Again, this loads the submodule echo, but this makes its function echofilter() directly available:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-b20041962096",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Note that when using from package import item, the item can be either a submodule (or subpackage) of the package, or some other name defined in the package, like a function, class or variable. The import statement first tests whether the item is defined in the package; if not, it assumes it is a module and attempts to load it. If it fails to find it, an ImportError exception is raised.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-4924bc77ff37",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Contrarily, when using syntax like import item.subitem.subsubitem, each item except for the last must be a package; the last item can be a module or a package but can’t be a class or function or variable defined in the previous item. Now what happens when the user writes from sound.effects import *? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-b0a06c9c5bf0",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "The only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered. It is up to the package author to keep this list up-to-date when a new version of the package is released. Package authors may also decide not to support it, if they don’t see a use for importing * from their package. For example, the file sound/effects/__init__.py could contain the following code:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-0325c9960cdd",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "This would mean that from sound.effects import * would import the three named submodules of the sound.effects package. Be aware that submodules might become shadowed by locally defined names. For example, if you added a reverse function to the sound/effects/__init__.py file, the from sound.effects import * would only import the two submodules echo and surround, but not the reverse submodule, because it is shadowed by the locally defined reverse function:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-b0895d7f382d",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "If __all__ is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in __init__.py) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by __init__.py. It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-ec0117baec17",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when __all__ is defined.) Although certain modules are designed to export only names that follow certain patterns when you use import *, it is still considered bad practice in production code. Remember, there is nothing wrong with using from package import specific_submodule! In fact, this is the recommended notation unless the importing module needs to use submodules with the same name from different packages.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-bc3859573f1e",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "When packages are structured into subpackages (as with the sound package in the example), you can use absolute imports to refer to submodules of siblings packages. For example, if the module sound.filters.vocoder needs to use the echo module in the sound.effects package, it can use from sound.effects import echo. You can also write relative imports, with the from module import name form of import statement. These imports use leading dots to indicate the current and parent packages involved in the relative import. From the surround module for example, you might use:",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-d31b55d7731a",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "Note that relative imports are based on the name of the current module. Since the name of the main module is always \"__main__\", modules intended for use as the main module of a Python application must always use absolute imports. Packages support one more special attribute, __path__. This is initialized to be a sequence of strings containing the name of the directory holding the package’s __init__.py before the code in that file is executed. This variable can be modified; doing so affects future searches for modules and subpackages contained in the package.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-tutorial-modules-4d99bec89c3c",
+      "document": "py-tutorial-modules",
+      "section": "6.4. Packages",
+      "url": "https://docs.python.org/3.12/tutorial/modules.html#packages",
+      "text": "While this feature is not often needed, it can be used to extend the set of modules found in a package. Footnotes In fact function definitions are also ‘statements’ that are ‘executed’; the execution of a module-level function definition adds the function name to the module’s global namespace.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-ba6b5ef70175",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "To begin the search, Python needs the fully qualified name of the module (or package, but for the purposes of this discussion, the difference is immaterial) being imported. This name may come from various arguments to the import statement, or from the parameters to the importlib.import_module() or __import__() functions. This name will be used in various phases of the import search, and it may be the dotted path to a submodule, e.g. foo.bar.baz. In this case, Python first tries to import foo, then foo.bar, and finally foo.bar.baz. If any of the intermediate imports fail, a ModuleNotFoundError is raised.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-d55238148f3d",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "The first place checked during import search is sys.modules. This mapping serves as a cache of all modules that have been previously imported, including the intermediate paths. So if foo.bar.baz was previously imported, sys.modules will contain entries for foo, foo.bar, and foo.bar.baz. Each key will have as its value the corresponding module object. During import, the module name is looked up in sys.modules and if present, the associated value is the module satisfying the import, and the process completes. However, if the value is None, then a ModuleNotFoundError is raised. If the module name is missing, Python will continue searching for the module.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-d2b3d01d3874",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "sys.modules is writable. Deleting a key may not destroy the associated module (as other modules may hold references to it), but it will invalidate the cache entry for the named module, causing Python to search anew for the named module upon its next import. The key can also be assigned to None, forcing the next import of the module to result in a ModuleNotFoundError.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-d4c43f9acaab",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "Beware though, as if you keep a reference to the module object, invalidate its cache entry in sys.modules, and then re-import the named module, the two module objects will not be the same. By contrast, importlib.reload() will reuse the same module object, and simply reinitialise the module contents by rerunning the module’s code.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-376eaef249e1",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "If the named module is not found in sys.modules, then Python’s import protocol is invoked to find and load the module. This protocol consists of two conceptual objects, finders and loaders. A finder’s job is to determine whether it can find the named module using whatever strategy it knows about. Objects that implement both of these interfaces are referred to as importers - they return themselves when they find that they can load the requested module.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-12625ddb19dd",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "Python includes a number of default finders and importers. The first one knows how to locate built-in modules, and the second knows how to locate frozen modules. A third default finder searches an import path for modules. The import path is a list of locations that may name file system paths or zip files. It can also be extended to search for any locatable resource, such as those identified by URLs. The import machinery is extensible, so new finders can be added to extend the range and scope of module searching.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-5dad2495a92c",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "Finders do not actually load modules. If they can find the named module, they return a module spec, an encapsulation of the module’s import-related information, which the import machinery then uses when loading the module. The following sections describe the protocol for finders and loaders in more detail, including how you can create and register new ones to extend the import machinery. Changed in version 3.4: In previous versions of Python, finders returned loaders directly, whereas now they return module specs which contain loaders. Loaders are still used during import but have fewer responsibilities.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-303f226275c7",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "The import machinery is designed to be extensible; the primary mechanism for this are the import hooks. There are two types of import hooks: meta hooks and import path hooks. Meta hooks are called at the start of import processing, before any other import processing has occurred, other than sys.modules cache look up. This allows meta hooks to override sys.path processing, frozen modules, or even built-in modules. Meta hooks are registered by adding new finder objects to sys.meta_path, as described below.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-176509548d78",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "Import path hooks are called as part of sys.path (or package.__path__) processing, at the point where their associated path item is encountered. Import path hooks are registered by adding new callables to sys.path_hooks as described below.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-8399399b4391",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "When the named module is not found in sys.modules, Python next searches sys.meta_path, which contains a list of meta path finder objects. These finders are queried in order to see if they know how to handle the named module. Meta path finders must implement a method called find_spec() which takes three arguments: a name, an import path, and (optionally) a target module. The meta path finder can use any strategy it wants to determine whether it can handle the named module or not.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-262e771fee6d",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "If the meta path finder knows how to handle the named module, it returns a spec object. If it cannot handle the named module, it returns None. If sys.meta_path processing reaches the end of its list without returning a spec, then a ModuleNotFoundError is raised. Any other exceptions raised are simply propagated up, aborting the import process.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-59df4376714e",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "The find_spec() method of meta path finders is called with two or three arguments. The first is the fully qualified name of the module being imported, for example foo.bar.baz. The second argument is the path entries to use for the module search. For top-level modules, the second argument is None, but for submodules or subpackages, the second argument is the value of the parent package’s __path__ attribute. If the appropriate __path__ attribute cannot be accessed, a ModuleNotFoundError is raised. The third argument is an existing module object that will be the target of loading later. The import system passes in a target module only during reload.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-8199fa54d39c",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "The meta path may be traversed multiple times for a single import request. For example, assuming none of the modules involved has already been cached, importing foo.bar.baz will first perform a top level import, calling mpf.find_spec(\"foo\", None, None) on each meta path finder (mpf). After foo has been imported, foo.bar will be imported by traversing the meta path a second time, calling mpf.find_spec(\"foo.bar\", foo.__path__, None). Once foo.bar has been imported, the final traversal will call mpf.find_spec(\"foo.bar.baz\", foo.bar.__path__, None). Some meta path finders only support top level imports. These importers will always return None when anything other than None is passed as the second argument.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-4d343ccf28e1",
+      "document": "py-reference-import",
+      "section": "5.3. Searching",
+      "url": "https://docs.python.org/3.12/reference/import.html#searching",
+      "text": "Python’s default sys.meta_path has three meta path finders, one that knows how to import built-in modules, one that knows how to import frozen modules, and one that knows how to import modules from an import path (i.e. the path based finder). Changed in version 3.4: The find_spec() method of meta path finders replaced find_module(), which is now deprecated. While it will continue to work without change, the import machinery will try it only if the finder does not implement find_spec(). Changed in version 3.10: Use of find_module() by the import system now raises ImportWarning. Changed in version 3.12: find_module() has been removed. Use find_spec() instead.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-9fd42f5fdc40",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "As mentioned previously, Python comes with several default meta path finders. One of these, called the path based finder (PathFinder), searches an import path, which contains a list of path entries. Each path entry names a location to search for modules. The path based finder itself doesn’t know how to import anything. Instead, it traverses the individual path entries, associating each of them with a path entry finder that knows how to handle that particular kind of path.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-19361e8cee09",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "The default set of path entry finders implement all the semantics for finding modules on the file system, handling special file types such as Python source code (.py files), Python byte code (.pyc files) and shared libraries (e.g. .so files). When supported by the zipimport module in the standard library, the default path entry finders also handle loading all of these file types (other than shared libraries) from zipfiles. Path entries need not be limited to file system locations. They can refer to URLs, database queries, or any other location that can be specified as a string.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-992619a6cbc0",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "The path based finder provides additional hooks and protocols so that you can extend and customize the types of searchable path entries. For example, if you wanted to support path entries as network URLs, you could write a hook that implements HTTP semantics to find modules on the web. This hook (a callable) would return a path entry finder supporting the protocol described below, which was then used to get a loader for the module from the web.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-fcd007a03f72",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "A word of warning: this section and the previous both use the term finder, distinguishing between them by using the terms meta path finder and path entry finder. These two types of finders are very similar, support similar protocols, and function in similar ways during the import process, but it’s important to keep in mind that they are subtly different. In particular, meta path finders operate at the beginning of the import process, as keyed off the sys.meta_path traversal.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-7f6a4fcf4589",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "By contrast, path entry finders are in a sense an implementation detail of the path based finder, and in fact, if the path based finder were to be removed from sys.meta_path, none of the path entry finder semantics would be invoked. The path based finder is responsible for finding and loading Python modules and packages whose location is specified with a string path entry. Most path entries name locations in the file system, but they need not be limited to this.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-0f82df23705f",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "As a meta path finder, the path based finder implements the find_spec() protocol previously described, however it exposes additional hooks that can be used to customize how modules are found and loaded from the import path. Three variables are used by the path based finder, sys.path, sys.path_hooks and sys.path_importer_cache. The __path__ attributes on package objects are also used. These provide additional ways that the import machinery can be customized.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-9fe6244e0a0d",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "sys.path contains a list of strings providing search locations for modules and packages. It is initialized from the PYTHONPATH environment variable and various other installation- and implementation-specific defaults. Entries in sys.path can name directories on the file system, zip files, and potentially other “locations” (see the site module) that should be searched for modules, such as URLs, or database queries. Only strings should be present on sys.path; all other data types are ignored.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-ee1e371f19fb",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "The path based finder is a meta path finder, so the import machinery begins the import path search by calling the path based finder’s find_spec() method as described previously. When the path argument to find_spec() is given, it will be a list of string paths to traverse - typically a package’s __path__ attribute for an import within that package. If the path argument is None, this indicates a top level import and sys.path is used.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-544b7aa3bb5c",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "The path based finder iterates over every entry in the search path, and for each of these, looks for an appropriate path entry finder (PathEntryFinder) for the path entry. Because this can be an expensive operation (e.g. there may be stat() call overheads for this search), the path based finder maintains a cache mapping path entries to path entry finders. This cache is maintained in sys.path_importer_cache (despite the name, this cache actually stores finder objects rather than being limited to importer objects). In this way, the expensive search for a particular path entry location’s path entry finder need only be done once. User code is free to remove cache entries",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-0d29aaafb34b",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "from sys.path_importer_cache forcing the path based finder to perform the path entry search again.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-0724f1c377a2",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "If the path entry is not present in the cache, the path based finder iterates over every callable in sys.path_hooks. Each of the path entry hooks in this list is called with a single argument, the path entry to be searched. This callable may either return a path entry finder that can handle the path entry, or it may raise ImportError. An ImportError is used by the path based finder to signal that the hook cannot find a path entry finder for that path entry. The exception is ignored and import path iteration continues. The hook should expect either a string or bytes object; the encoding of bytes objects is",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-5723115fd5db",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "up to the hook (e.g. it may be a file system encoding, UTF-8, or something else), and if the hook cannot decode the argument, it should raise ImportError. If sys.path_hooks iteration ends with no path entry finder being returned, then the path based finder’s find_spec() method will store None in sys.path_importer_cache (to indicate that there is no finder for this path entry) and return None, indicating that this meta path finder could not find the module.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-ec48edff8480",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "If a path entry finder is returned by one of the path entry hook callables on sys.path_hooks, then the following protocol is used to ask the finder for a module spec, which is then used when loading the module.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-299791d2c93d",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "The current working directory – denoted by an empty string – is handled slightly differently from other entries on sys.path. First, if the current working directory is found to not exist, no value is stored in sys.path_importer_cache. Second, the value for the current working directory is looked up fresh for each module lookup. Third, the path used for sys.path_importer_cache and returned by importlib.machinery.PathFinder.find_spec() will be the actual current working directory and not the empty string. In order to support imports of modules and initialized packages and also to contribute portions to namespace packages, path entry finders must implement the find_spec() method.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-804b3b0fcd42",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "find_spec() takes two arguments: the fully qualified name of the module being imported, and the (optional) target module. find_spec() returns a fully populated spec for the module. This spec will always have “loader” set (with one exception). To indicate to the import machinery that the spec represents a namespace portion, the path entry finder sets submodule_search_locations to a list containing the portion. Changed in version 3.4: find_spec() replaced find_loader() and find_module(), both of which are now deprecated, but will be used if find_spec() is not defined.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-920111645b72",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "Older path entry finders may implement one of these two deprecated methods instead of find_spec(). The methods are still respected for the sake of backward compatibility. However, if find_spec() is implemented on the path entry finder, the legacy methods are ignored. find_loader() takes one argument, the fully qualified name of the module being imported. find_loader() returns a 2-tuple where the first item is the loader and the second item is a namespace portion.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-97cb4b205f90",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "For backwards compatibility with other implementations of the import protocol, many path entry finders also support the same, traditional find_module() method that meta path finders support. However path entry finder find_module() methods are never called with a path argument (they are expected to record the appropriate path information from the initial call to the path hook). The find_module() method on path entry finders is deprecated, as it does not allow the path entry finder to contribute portions to namespace packages. If both find_loader() and find_module() exist on a path entry finder, the import system will always call find_loader() in preference to find_module().",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-7cc81b9dbc9e",
+      "document": "py-reference-import",
+      "section": "5.5. The Path Based Finder",
+      "url": "https://docs.python.org/3.12/reference/import.html#the-path-based-finder",
+      "text": "Changed in version 3.10: Calls to find_module() and find_loader() by the import system will raise ImportWarning. Changed in version 3.12: find_module() and find_loader() have been removed.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-reference-import-576276773449",
+      "document": "py-reference-import",
+      "section": "5.7. Package Relative Imports",
+      "url": "https://docs.python.org/3.12/reference/import.html#package-relative-imports",
+      "text": "Relative imports use leading dots. A single leading dot indicates a relative import, starting with the current package. Two or more leading dots indicate a relative import to the parent(s) of the current package, one level per dot after the first. For example, given the following package layout: In either subpackage1/moduleX.py or subpackage1/__init__.py, the following are valid relative imports: Absolute imports may use either the import <> or from <> import <> syntax, but relative imports may only use the second form; the reason for this is that: should expose XXX.YYY.ZZZ as a usable expression, but .moduleY is not a valid expression.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-importlib-3a4db2996f2b",
+      "document": "py-library-importlib",
+      "section": "Checking if a module can be imported",
+      "url": "https://docs.python.org/3.12/library/importlib.html#checking-if-a-module-can-be-imported",
+      "text": "If you need to find out if a module can be imported without actually doing the import, then you should use importlib.util.find_spec(). Note that if name is a submodule (contains a dot), importlib.util.find_spec() will import the parent module.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-importlib-96fc0c6fb89e",
+      "document": "py-library-importlib",
+      "section": "Importing programmatically",
+      "url": "https://docs.python.org/3.12/library/importlib.html#importing-programmatically",
+      "text": "To programmatically import a module, use importlib.import_module().",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-fbacb9450b80",
+      "document": "py-library-exceptions",
+      "section": "exception ImportError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#ImportError",
+      "text": "Raised when the import statement has troubles trying to load a module. Also raised when the “from list” in from ... import has a name that cannot be found. The optional name and path keyword-only arguments set the corresponding attributes: The name of the module that was attempted to be imported. The path to any file which triggered the exception. Changed in version 3.3: Added the name and path attributes.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-771bba9f90f8",
+      "document": "py-library-exceptions",
+      "section": "exception ModuleNotFoundError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#ModuleNotFoundError",
+      "text": "A subclass of ImportError which is raised by import when a module could not be located. It is also raised when None is found in sys.modules. Added in version 3.6.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-09fb7a60a08b",
+      "document": "py-library-exceptions",
+      "section": "exception IndentationError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#IndentationError",
+      "text": "Base class for syntax errors related to incorrect indentation. This is a subclass of SyntaxError.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-68f78c7db2e0",
+      "document": "py-library-exceptions",
+      "section": "exception TabError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#TabError",
+      "text": "Raised when indentation contains an inconsistent use of tabs and spaces. This is a subclass of IndentationError.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-5e187ef5d552",
+      "document": "py-library-exceptions",
+      "section": "exception SyntaxError(message, details)",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#SyntaxError",
+      "text": "Raised when the parser encounters a syntax error. This may occur in an import statement, in a call to the built-in functions compile(), exec(), or eval(), or when reading the initial script or standard input (also interactively). The str() of the exception instance returns only the error message. Details is a tuple whose members are also available as separate attributes. The name of the file the syntax error occurred in. Which line number in the file the error occurred in. This is 1-indexed: the first line in the file has a lineno of 1.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-3936c3a54258",
+      "document": "py-library-exceptions",
+      "section": "exception SyntaxError(message, details)",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#SyntaxError",
+      "text": "The column in the line where the error occurred. This is 1-indexed: the first character in the line has an offset of 1. The source code text involved in the error. Which line number in the file the error occurred ends in. This is 1-indexed: the first line in the file has a lineno of 1. The column in the end line where the error occurred finishes. This is 1-indexed: the first character in the line has an offset of 1.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-348760405313",
+      "document": "py-library-exceptions",
+      "section": "exception SyntaxError(message, details)",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#SyntaxError",
+      "text": "For errors in f-string fields, the message is prefixed by “f-string: ” and the offsets are offsets in a text constructed from the replacement expression. For example, compiling f’Bad {a b} field’ results in this args attribute: (‘f-string: …’, (‘’, 1, 2, ‘(a b)n’, 1, 5)). Changed in version 3.10: Added the end_lineno and end_offset attributes.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-exceptions-db7515b00a48",
+      "document": "py-library-exceptions",
+      "section": "exception FileNotFoundError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#FileNotFoundError",
+      "text": "Raised when a file or directory is requested but doesn’t exist. Corresponds to errno ENOENT.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-45fba57bf3c8",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.1. Logical lines",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#logical-lines",
+      "text": "The end of a logical line is represented by the token NEWLINE. Statements cannot cross logical line boundaries except where NEWLINE is allowed by the syntax (e.g., between statements in compound statements). A logical line is constructed from one or more physical lines by following the explicit or implicit line joining rules.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-ded3b67de048",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.2. Physical lines",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#physical-lines",
+      "text": "A physical line is a sequence of characters terminated by an end-of-line sequence. In source files and strings, any of the standard platform line termination sequences can be used - the Unix form using ASCII LF (linefeed), the Windows form using the ASCII sequence CR LF (return followed by linefeed), or the old Macintosh form using the ASCII CR (return) character. All of these forms can be used equally, regardless of platform. The end of input also serves as an implicit terminator for the final physical line.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-576a2c9881a8",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.2. Physical lines",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#physical-lines",
+      "text": "When embedding Python, source code strings should be passed to Python APIs using the standard C conventions for newline characters (the \\n character, representing ASCII LF, is the line terminator).",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-7ec1d857ae18",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.6. Implicit line joining",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#implicit-line-joining",
+      "text": "Expressions in parentheses, square brackets or curly braces can be split over more than one physical line without using backslashes. For example: Implicitly continued lines can carry comments. The indentation of the continuation lines is not important. Blank continuation lines are allowed. There is no NEWLINE token between implicit continuation lines. Implicitly continued lines can also occur within triple-quoted strings (see below); in that case they cannot carry comments.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-70736c436f2c",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.8. Indentation",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#indentation",
+      "text": "Leading whitespace (spaces and tabs) at the beginning of a logical line is used to compute the indentation level of the line, which in turn is used to determine the grouping of statements. Tabs are replaced (from left to right) by one to eight spaces such that the total number of characters up to and including the replacement is a multiple of eight (this is intended to be the same rule as used by Unix). The total number of spaces preceding the first non-blank character then determines the line’s indentation. Indentation cannot be split over multiple physical lines using backslashes; the whitespace up to the first backslash determines the indentation.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-3f08e235f6f4",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.8. Indentation",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#indentation",
+      "text": "Indentation is rejected as inconsistent if a source file mixes tabs and spaces in a way that makes the meaning dependent on the worth of a tab in spaces; a TabError is raised in that case. Cross-platform compatibility note: because of the nature of text editors on non-UNIX platforms, it is unwise to use a mixture of spaces and tabs for the indentation in a single source file. It should also be noted that different platforms may explicitly limit the maximum indentation level.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-6dfa94067fc9",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.8. Indentation",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#indentation",
+      "text": "A formfeed character may be present at the start of the line; it will be ignored for the indentation calculations above. Formfeed characters occurring elsewhere in the leading whitespace have an undefined effect (for instance, they may reset the space count to zero). The indentation levels of consecutive lines are used to generate INDENT and DEDENT tokens, using a stack, as follows.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-3a707be1acc6",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.8. Indentation",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#indentation",
+      "text": "Before the first line of the file is read, a single zero is pushed on the stack; this will never be popped off again. The numbers pushed on the stack will always be strictly increasing from bottom to top. At the beginning of each logical line, the line’s indentation level is compared to the top of the stack. If it is equal, nothing happens. If it is larger, it is pushed on the stack, and one INDENT token is generated. If it is smaller, it must be one of the numbers occurring on the stack; all numbers on the stack that are larger are popped off, and for each number",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-bd33a56d826d",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.8. Indentation",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#indentation",
+      "text": "popped off a DEDENT token is generated. At the end of the file, a DEDENT token is generated for each number remaining on the stack that is larger than zero. Here is an example of a correctly (though confusingly) indented piece of Python code: The following example shows various indentation errors: (Actually, the first three errors are detected by the parser; only the last error is found by the lexical analyzer — the indentation of return r does not match a level popped off the stack.)",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-reference-lexical_analysis-499af1c33f69",
+      "document": "py-reference-lexical_analysis",
+      "section": "2.1.9. Whitespace between tokens",
+      "url": "https://docs.python.org/3.12/reference/lexical_analysis.html#whitespace-between-tokens",
+      "text": "Except at the beginning of a logical line or in string literals, the whitespace characters space, tab and formfeed can be used interchangeably to separate tokens. Whitespace is needed between two tokens only if their concatenation could otherwise be interpreted as a different token (e.g., ab is one token, but a b is two tokens).",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-tutorial-errors-d7f9b93c4861",
+      "document": "py-tutorial-errors",
+      "section": "8.1. Syntax Errors",
+      "url": "https://docs.python.org/3.12/tutorial/errors.html#syntax-errors",
+      "text": "Syntax errors, also known as parsing errors, are perhaps the most common kind of complaint you get while you are still learning Python: The parser repeats the offending line and displays little arrows pointing at the place where the error was detected. Note that this is not always the place that needs to be fixed. In the example, the error is detected at the function print(), since a colon (':') is missing just before it. The file name (<stdin> in our example) and line number are printed so you know where to look in case the input came from a file.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-tabnanny-dac82bf2487f",
+      "document": "py-library-tabnanny",
+      "section": "tabnanny — Detection of ambiguous indentation",
+      "url": "https://docs.python.org/3.12/library/tabnanny.html#module-tabnanny",
+      "text": "Source code: Lib/tabnanny.py For the time being this module is intended to be called as a script. However it is possible to import it into an IDE and use the function check() described below. Note The API provided by this module is likely to change in future releases; such changes may not be backward compatible. If file_or_dir is a directory and not a symbolic link, then recursively descend the directory tree named by file_or_dir, checking all .py files along the way. If file_or_dir is an ordinary Python source file, it is checked for whitespace related problems. The diagnostic messages are written to standard output using the print() function.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-tabnanny-12649571a908",
+      "document": "py-library-tabnanny",
+      "section": "tabnanny — Detection of ambiguous indentation",
+      "url": "https://docs.python.org/3.12/library/tabnanny.html#module-tabnanny",
+      "text": "Flag indicating whether to print verbose messages. This is incremented by the -v option if called as a script. Flag indicating whether to print only the filenames of files containing whitespace related problems. This is set to true by the -q option if called as a script. Raised by process_tokens() if detecting an ambiguous indent. Captured and handled in check(). This function is used by check() to process tokens generated by the tokenize module. See also Lexical scanner for Python source code.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-py_compile-a608da5918d8",
+      "document": "py-library-py_compile",
+      "section": "Command-Line Interface",
+      "url": "https://docs.python.org/3.12/library/py_compile.html#command-line-interface",
+      "text": "This module can be invoked as a script to compile several source files. The files named in filenames are compiled and the resulting bytecode is cached in the normal manner. This program does not search a directory structure to locate source files; it only compiles files named explicitly. The exit status is nonzero if one of the files could not be compiled. Positional arguments are files to compile. If - is the only parameter, the list of files is taken from standard input. Suppress errors output. Changed in version 3.2: Added support for -. Changed in version 3.10: Added support for -q. See also",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-py_compile-b05011534b73",
+      "document": "py-library-py_compile",
+      "section": "Command-Line Interface",
+      "url": "https://docs.python.org/3.12/library/py_compile.html#command-line-interface",
+      "text": "Utilities to compile all Python source files in a directory tree.",
+      "guides": [
+        "indent"
+      ]
+    },
+    {
+      "id": "py-library-json-0614992be0c2",
+      "document": "py-library-json",
+      "section": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.load",
+      "text": "Deserialize fp to a Python object using the JSON-to-Python conversion table. fp (file-like object) – A .read()-supporting text file or binary file containing the JSON document to be deserialized. cls (a JSONDecoder subclass) – If set, a custom JSON decoder. Additional keyword arguments to load() will be passed to the constructor of cls. If None (the default), JSONDecoder is used.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-d9fbec3c6e3f",
+      "document": "py-library-json",
+      "section": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.load",
+      "text": "object_hook (callable | None) – If set, a function that is called with the result of any object literal decoded (a dict). The return value of this function will be used instead of the dict. This feature can be used to implement custom decoders, for example JSON-RPC class hinting. Default None. object_pairs_hook (callable | None) – If set, a function that is called with the result of any object literal decoded with an ordered list of pairs. The return value of this function will be used instead of the dict. This feature can be used to implement custom decoders. If object_hook is also set, object_pairs_hook takes priority. Default None.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-8e5e1679d55e",
+      "document": "py-library-json",
+      "section": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.load",
+      "text": "parse_float (callable | None) – If set, a function that is called with the string of every JSON float to be decoded. If None (the default), it is equivalent to float(num_str). This can be used to parse JSON floats into custom datatypes, for example decimal.Decimal. parse_int (callable | None) – If set, a function that is called with the string of every JSON int to be decoded. If None (the default), it is equivalent to int(num_str). This can be used to parse JSON integers into custom datatypes, for example float.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-8dd1d4a1dc07",
+      "document": "py-library-json",
+      "section": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.load",
+      "text": "parse_constant (callable | None) – If set, a function that is called with one of the following strings: '-Infinity', 'Infinity', or 'NaN'. This can be used to raise an exception if invalid JSON numbers are encountered. Default None. JSONDecodeError – When the data being deserialized is not a valid JSON document. UnicodeDecodeError – When the data being deserialized does not contain UTF-8, UTF-16 or UTF-32 encoded data. Changed in version 3.1: Added the optional object_pairs_hook parameter. parse_constant doesn’t get called on ‘null’, ‘true’, ‘false’ anymore. Changed in version 3.6: All optional parameters are now keyword-only.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-34d1fea31e10",
+      "document": "py-library-json",
+      "section": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.load",
+      "text": "fp can now be a binary file. The input encoding should be UTF-8, UTF-16 or UTF-32. Changed in version 3.11: The default parse_int of int() now limits the maximum length of the integer string via the interpreter’s integer string conversion length limitation to help avoid denial of service attacks.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-df29d0cd006a",
+      "document": "py-library-json",
+      "section": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.loads",
+      "text": "Identical to load(), but instead of a file-like object, deserialize s (a str, bytes or bytearray instance containing a JSON document) to a Python object using this conversion table. Changed in version 3.6: s can now be of type bytes or bytearray. The input encoding should be UTF-8, UTF-16 or UTF-32. Changed in version 3.9: The keyword argument encoding has been removed.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-2267b8f8a37a",
+      "document": "py-library-json",
+      "section": "exception json.JSONDecodeError(msg, doc, pos)",
+      "url": "https://docs.python.org/3.12/library/json.html#json.JSONDecodeError",
+      "text": "Subclass of ValueError with the following additional attributes: The unformatted error message. The JSON document being parsed. The start index of doc where parsing failed. The line corresponding to pos. The column corresponding to pos. Added in version 3.5.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-f51f4ba5993c",
+      "document": "py-library-json",
+      "section": "Exceptions",
+      "url": "https://docs.python.org/3.12/library/json.html#exceptions",
+      "text": "Subclass of ValueError with the following additional attributes: The unformatted error message. The JSON document being parsed. The start index of doc where parsing failed. The line corresponding to pos. The column corresponding to pos. Added in version 3.5.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-4a54d6b14042",
+      "document": "py-library-json",
+      "section": "Character Encodings",
+      "url": "https://docs.python.org/3.12/library/json.html#character-encodings",
+      "text": "The RFC requires that JSON be represented using either UTF-8, UTF-16, or UTF-32, with UTF-8 being the recommended default for maximum interoperability. As permitted, though not required, by the RFC, this module’s serializer sets ensure_ascii=True by default, thus escaping the output so that the resulting strings only contain ASCII characters. Other than the ensure_ascii parameter, this module is defined strictly in terms of conversion between Python objects and Unicode strings, and thus does not otherwise directly address the issue of character encodings.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-168e7bcc7b64",
+      "document": "py-library-json",
+      "section": "Character Encodings",
+      "url": "https://docs.python.org/3.12/library/json.html#character-encodings",
+      "text": "The RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input. This module’s deserializer raises a ValueError when an initial BOM is present. The RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original str) code points for such sequences.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-4905b4c9fb4d",
+      "document": "py-library-json",
+      "section": "Command Line Interface",
+      "url": "https://docs.python.org/3.12/library/json.html#module-json.tool",
+      "text": "Source code: Lib/json/tool.py The json.tool module provides a simple command line interface to validate and pretty-print JSON objects. If the optional infile and outfile arguments are not specified, sys.stdin and sys.stdout will be used respectively: Changed in version 3.5: The output is now in the same order as the input. Use the --sort-keys option to sort the output of dictionaries alphabetically by key. The JSON file to be validated or pretty-printed: If infile is not specified, read from sys.stdin. Write the output of the infile to the given outfile. Otherwise, write it to sys.stdout. Sort the output of dictionaries alphabetically by key. Added in version 3.5.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-dff44fcb56e8",
+      "document": "py-library-json",
+      "section": "Command Line Interface",
+      "url": "https://docs.python.org/3.12/library/json.html#module-json.tool",
+      "text": "Disable escaping of non-ascii characters, see json.dumps() for more information. Added in version 3.9. Parse every input line as separate JSON object. Added in version 3.8. Mutually exclusive options for whitespace control. Added in version 3.9. Show the help message. Footnotes As noted in the errata for RFC 7159, JSON permits literal U+2028 (LINE SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings, whereas JavaScript (as of ECMAScript Edition 5.1) does not.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-f723326d8ed5",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "Serialize obj as a JSON formatted stream to fp (a .write()-supporting file-like object) using this Python-to-JSON conversion table. Note Unlike pickle and marshal, JSON is not a framed protocol, so trying to serialize multiple objects with repeated calls to dump() using the same fp will result in an invalid JSON file. obj (object) – The Python object to be serialized. fp (file-like object) – The file-like object obj will be serialized to. The json module always produces str objects, not bytes objects, therefore fp.write() must support str input.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-64491557ab96",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "skipkeys (bool) – If True, keys that are not of a basic type (str, int, float, bool, None) will be skipped instead of raising a TypeError. Default False. ensure_ascii (bool) – If True (the default), the output is guaranteed to have all incoming non-ASCII characters escaped. If False, these characters will be outputted as-is. check_circular (bool) – If False, the circular reference check for container types is skipped and a circular reference will result in a RecursionError (or worse). Default True.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-869a2770d972",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "allow_nan (bool) – If False, serialization of out-of-range float values (nan, inf, -inf) will result in a ValueError, in strict compliance with the JSON specification. If True (the default), their JavaScript equivalents (NaN, Infinity, -Infinity) are used. cls (a JSONEncoder subclass) – If set, a custom JSON encoder with the default() method overridden, for serializing into custom datatypes. If None (the default), JSONEncoder is used.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-480595469578",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "indent (int | str | None) – If a positive integer or string, JSON array elements and object members will be pretty-printed with that indent level. A positive integer indents that many spaces per level; a string (such as \"\\t\") is used to indent each level. If zero, negative, or \"\" (the empty string), only newlines are inserted. If None (the default), the most compact representation is used. separators (tuple | None) – A two-tuple: (item_separator, key_separator). If None (the default), separators defaults to (', ', ': ') if indent is None, and (',', ': ') otherwise. For the most compact JSON, specify (',', ':') to eliminate whitespace.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-d2f7729aa359",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "default (callable | None) – A function that is called for objects that can’t otherwise be serialized. It should return a JSON encodable version of the object or raise a TypeError. If None (the default), TypeError is raised. sort_keys (bool) – If True, dictionaries will be outputted sorted by key. Default False. Changed in version 3.2: Allow strings for indent in addition to integers. Changed in version 3.4: Use (',', ': ') as default if indent is not None. Changed in version 3.6: All optional parameters are now keyword-only. Serialize obj to a JSON formatted str using this conversion table. The arguments have the same meaning as in dump(). Note",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-2e60f8638342",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "Keys in key/value pairs of JSON are always of the type str. When a dictionary is converted into JSON, all the keys of the dictionary are coerced to strings. As a result of this, if a dictionary is converted into JSON and then back into a dictionary, the dictionary may not equal the original one. That is, loads(dumps(x)) != x if x has non-string keys. Deserialize fp to a Python object using the JSON-to-Python conversion table. fp (file-like object) – A .read()-supporting text file or binary file containing the JSON document to be deserialized.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-9dcccb715d0b",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "cls (a JSONDecoder subclass) – If set, a custom JSON decoder. Additional keyword arguments to load() will be passed to the constructor of cls. If None (the default), JSONDecoder is used. object_hook (callable | None) – If set, a function that is called with the result of any object literal decoded (a dict). The return value of this function will be used instead of the dict. This feature can be used to implement custom decoders, for example JSON-RPC class hinting. Default None.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-6daa2811ccb3",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "object_pairs_hook (callable | None) – If set, a function that is called with the result of any object literal decoded with an ordered list of pairs. The return value of this function will be used instead of the dict. This feature can be used to implement custom decoders. If object_hook is also set, object_pairs_hook takes priority. Default None. parse_float (callable | None) – If set, a function that is called with the string of every JSON float to be decoded. If None (the default), it is equivalent to float(num_str). This can be used to parse JSON floats into custom datatypes, for example decimal.Decimal.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-8885c7bb23ac",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "parse_int (callable | None) – If set, a function that is called with the string of every JSON int to be decoded. If None (the default), it is equivalent to int(num_str). This can be used to parse JSON integers into custom datatypes, for example float. parse_constant (callable | None) – If set, a function that is called with one of the following strings: '-Infinity', 'Infinity', or 'NaN'. This can be used to raise an exception if invalid JSON numbers are encountered. Default None. JSONDecodeError – When the data being deserialized is not a valid JSON document.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-2e7a91a0ff58",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "UnicodeDecodeError – When the data being deserialized does not contain UTF-8, UTF-16 or UTF-32 encoded data. Changed in version 3.1: Added the optional object_pairs_hook parameter. parse_constant doesn’t get called on ‘null’, ‘true’, ‘false’ anymore. Changed in version 3.6: All optional parameters are now keyword-only. fp can now be a binary file. The input encoding should be UTF-8, UTF-16 or UTF-32. Changed in version 3.11: The default parse_int of int() now limits the maximum length of the integer string via the interpreter’s integer string conversion length limitation to help avoid denial of service attacks.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-json-a0f2ff426c33",
+      "document": "py-library-json",
+      "section": "Basic Usage",
+      "url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+      "text": "Identical to load(), but instead of a file-like object, deserialize s (a str, bytes or bytearray instance containing a JSON document) to a Python object using this conversion table. Changed in version 3.6: s can now be of type bytes or bytearray. The input encoding should be UTF-8, UTF-16 or UTF-32. Changed in version 3.9: The keyword argument encoding has been removed.",
+      "guides": [
+        "json"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-9dbb3475a080",
+      "document": "py-library-pathlib",
+      "section": "classmethod Path.cwd()",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.cwd",
+      "text": "Return a new path object representing the current directory (as returned by os.getcwd()):",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-9181552bff71",
+      "document": "py-library-pathlib",
+      "section": "Path.is_file()",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.is_file",
+      "text": "Return True if the path points to a regular file (or a symbolic link pointing to a regular file), False if it points to another kind of file. False is also returned if the path doesn’t exist or is a broken symlink; other errors (such as permission errors) are propagated.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-25ebf0e0ec15",
+      "document": "py-library-pathlib",
+      "section": "Path.exists(*, follow_symlinks=True)",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.exists",
+      "text": "Return True if the path points to an existing file or directory. This method normally follows symlinks; to check if a symlink exists, add the argument follow_symlinks=False. Changed in version 3.12: The follow_symlinks parameter was added.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-bf11c3a14436",
+      "document": "py-library-pathlib",
+      "section": "Path.resolve(strict=False)",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.resolve",
+      "text": "Make the path absolute, resolving any symlinks. A new path object is returned: “..” components are also eliminated (this is the only method to do so): If the path doesn’t exist and strict is True, FileNotFoundError is raised. If strict is False, the path is resolved as far as possible and any remainder is appended without checking whether it exists. If an infinite loop is encountered along the resolution path, RuntimeError is raised. Changed in version 3.6: The strict parameter was added (pre-3.6 behavior is strict).",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-3b73eaad39de",
+      "document": "py-library-pathlib",
+      "section": "Path.absolute()",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.absolute",
+      "text": "Make the path absolute, without normalization or resolving symlinks. Returns a new path object:",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-b3659f2e6faf",
+      "document": "py-library-pathlib",
+      "section": "Operators",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#operators",
+      "text": "The slash operator helps create child paths, like os.path.join(). If the argument is an absolute path, the previous path is ignored. On Windows, the drive is not reset when the argument is a rooted relative path (e.g., r'\\foo'): A path object can be used anywhere an object implementing os.PathLike is accepted: The string representation of a path is the raw filesystem path itself (in native form, e.g. with backslashes under Windows), which you can pass to any function taking a file path as a string: Similarly, calling bytes on a path gives the raw filesystem path as a bytes object, as encoded by os.fsencode(): Note",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-db16e4b855af",
+      "document": "py-library-pathlib",
+      "section": "Operators",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#operators",
+      "text": "Calling bytes is only recommended under Unix. Under Windows, the unicode form is the canonical representation of filesystem paths.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-pathlib-fe61ace1d4d9",
+      "document": "py-library-pathlib",
+      "section": "Basic use",
+      "url": "https://docs.python.org/3.12/library/pathlib.html#basic-use",
+      "text": "Importing the main class: Listing subdirectories: Listing Python source files in this directory tree: Navigating inside a directory tree: Querying path properties: Opening a file:",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-2c9fdb519cfc",
+      "document": "py-library-os.path",
+      "section": "os.path.abspath(path)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.abspath",
+      "text": "Return a normalized absolutized version of the pathname path. On most platforms, this is equivalent to calling the function normpath() as follows: normpath(join(os.getcwd(), path)). Changed in version 3.6: Accepts a path-like object.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-9c5c3380b618",
+      "document": "py-library-os.path",
+      "section": "os.path.isabs(path)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.isabs",
+      "text": "Return True if path is an absolute pathname. On Unix, that means it begins with a slash, on Windows that it begins with a (back)slash after chopping off a potential drive letter. Changed in version 3.6: Accepts a path-like object.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-6a873c99adbe",
+      "document": "py-library-os.path",
+      "section": "os.path.isfile(path)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.isfile",
+      "text": "Return True if path is an existing regular file. This follows symbolic links, so both islink() and isfile() can be true for the same path. Changed in version 3.6: Accepts a path-like object.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-34756557b8bb",
+      "document": "py-library-os.path",
+      "section": "os.path.join(path, *paths)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.join",
+      "text": "Join one or more path segments intelligently. The return value is the concatenation of path and all members of *paths, with exactly one directory separator following each non-empty part, except the last. That is, the result will only end in a separator if the last part is either empty or ends in a separator. If a segment is an absolute path (which on Windows requires both a drive and a root), then all previous segments are ignored and joining continues from the absolute path segment.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-1fea33e2d031",
+      "document": "py-library-os.path",
+      "section": "os.path.join(path, *paths)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.join",
+      "text": "On Windows, the drive is not reset when a rooted path segment (e.g., r'\\foo') is encountered. If a segment is on a different drive or is an absolute path, all previous segments are ignored and the drive is reset. Note that since there is a current directory for each drive, os.path.join(\"c:\", \"foo\") represents a path relative to the current directory on drive C: (c:foo), not c:\\foo. Changed in version 3.6: Accepts a path-like object for path and paths.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-af5379c3ddc0",
+      "document": "py-library-os.path",
+      "section": "os.path.realpath(path, *, strict=False)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.realpath",
+      "text": "Return the canonical path of the specified filename, eliminating any symbolic links encountered in the path (if they are supported by the operating system). If a path doesn’t exist or a symlink loop is encountered, and strict is True, OSError is raised. If strict is False, the path is resolved as far as possible and any remainder is appended without checking whether it exists. Note This function emulates the operating system’s procedure for making a path canonical, which differs slightly between Windows and UNIX with respect to how links and subsequent path components interact.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "py-library-os.path-dd27d42df8ee",
+      "document": "py-library-os.path",
+      "section": "os.path.realpath(path, *, strict=False)",
+      "url": "https://docs.python.org/3.12/library/os.path.html#os.path.realpath",
+      "text": "Operating system APIs make paths canonical as needed, so it’s not normally necessary to call this function. Changed in version 3.6: Accepts a path-like object. Changed in version 3.8: Symbolic links and junctions are now resolved on Windows. Changed in version 3.10: The strict parameter was added.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "git-rev-parse-fe9c38a412ce",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --show-toplevel",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "Show the (by default, absolute) path of the top-level directory of the working tree. If there is no working tree, report an error.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-cb4e7ca36528",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --show-prefix",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "When the command is invoked from a subdirectory, show the path of the current directory relative to the top-level directory.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-d906e984abc1",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --git-dir",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "Show $GIT_DIR if defined. Otherwise show the path to the .git directory. The path shown, when relative, is relative to the current working directory. If $GIT_DIR is not defined and the current directory is not detected to lie in a Git repository or work tree print a message to stderr and exit with nonzero status.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-1f770e1f138c",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --absolute-git-dir",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "Like --git-dir, but its output is always the canonicalized absolute path.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-90c6c06c5474",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --is-inside-work-tree",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "When the current working directory is inside the work tree of the repository print \"true\", otherwise \"false\".",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-33e763744c21",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --is-inside-git-dir",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "When the current working directory is below the repository directory print \"true\", otherwise \"false\".",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-2c984905ebb3",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --is-bare-repository",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "When the repository is bare print \"true\", otherwise \"false\".",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-rev-parse-a7f17768927e",
+      "document": "git-rev-parse",
+      "section": "git-rev-parse --show-cdup",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "text": "When the command is invoked from a subdirectory, show the path of the top-level directory relative to the current directory (typically a sequence of \"../\", or an empty string).",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-status-11311d4ca8b6",
+      "document": "git-status",
+      "section": "git-status · Description",
+      "url": "https://git-scm.com/docs/git-status",
+      "text": "Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git (and are not ignored by gitignore(5)). The first are what you would commit by running git commit; the second and third are what you could commit by running git add before running git commit.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-status-b8b4ea1df085",
+      "document": "git-status",
+      "section": "git-status --branch",
+      "url": "https://git-scm.com/docs/git-status",
+      "text": "Show the branch and tracking info even in short-format.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-status-2a76c6535b59",
+      "document": "git-status",
+      "section": "git-status --short",
+      "url": "https://git-scm.com/docs/git-status",
+      "text": "Give the output in the short-format.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-status-fb126d0b55a7",
+      "document": "git-status",
+      "section": "git-status --show-stash",
+      "url": "https://git-scm.com/docs/git-status",
+      "text": "Show the number of entries currently stashed away.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-736fd91fbb80",
+      "document": "git-worktree",
+      "section": "git-worktree · Description",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "Manage multiple working trees attached to the same repository. A git repository can support multiple working trees, allowing you to check out more than one branch at a time. With git worktree add a new working tree is associated with the repository, along with additional metadata that differentiates that working tree from others in the same repository. The working tree, along with this metadata, is called a \"worktree\".",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-aa67825bc10f",
+      "document": "git-worktree",
+      "section": "git-worktree · Description",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "This new worktree is called a \"linked worktree\" as opposed to the \"main worktree\" prepared by git-init(1) or git-clone(1). A repository has one main worktree (if it’s not a bare repository) and zero or more linked worktrees. When you are done with a linked worktree, remove it with git worktree remove.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-02e71bdddb46",
+      "document": "git-worktree",
+      "section": "git-worktree · Description",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "In its simplest form, git worktree add <path> automatically creates a new branch whose name is the final component of <path>, which is convenient if you plan to work on a new topic. For instance, git worktree add ../hotfix creates new branch hotfix and checks it out at path ../hotfix. To instead work on an existing branch in a new worktree, use git worktree add <path> <branch>. On the other hand, if you just plan to make some experimental changes or do testing without disturbing existing development, it is often convenient to create a throwaway worktree not associated with any branch. For instance, git worktree add -d <path> creates a",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-5b846e96ebb3",
+      "document": "git-worktree",
+      "section": "git-worktree · Description",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "new worktree with a detached HEAD at the same commit as the current branch. If a working tree is deleted without using git worktree remove, then its associated administrative files, which reside in the repository (see \"DETAILS\" below), will eventually be removed automatically (see gc.worktreePruneExpire in git-config(1)), or you can run git worktree prune in the main or any linked worktree to clean up any stale administrative files.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-edd4c93ea532",
+      "document": "git-worktree",
+      "section": "git-worktree · Description",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "If the working tree for a linked worktree is stored on a portable device or network share which is not always mounted, you can prevent its administrative files from being pruned by issuing the git worktree lock command, optionally specifying --reason to explain why the worktree is locked.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-worktree-9abeea6081db",
+      "document": "git-worktree",
+      "section": "git-worktree list",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "text": "List details of each worktree. The main worktree is listed first, followed by each of the linked worktrees. The output details include whether the worktree is bare, the revision currently checked out, the branch currently checked out (or \"detached HEAD\" if none), \"locked\" if the worktree is locked, \"prunable\" if the worktree can be pruned by the prune command.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-remote-1cc8004d97c1",
+      "document": "git-remote",
+      "section": "git-remote · Description",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Manage the set of repositories (\"remotes\") whose branches you track.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-c661b728b669",
+      "document": "git-remote",
+      "section": "git-remote --verbose",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Be a little more verbose and show remote url after name. For promisor remotes, also show which filters (blob:none etc.) are configured. NOTE: This must be placed between remote and subcommand.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-89e5afe079f7",
+      "document": "git-remote",
+      "section": "git-remote get-url",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Retrieves the URLs for a remote. Configurations for insteadOf and pushInsteadOf are expanded here. By default, only the first URL is listed. With --push, push URLs are queried rather than fetch URLs. With --all, all URLs for the remote will be listed.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-be253247c74a",
+      "document": "git-remote",
+      "section": "git-remote add",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Add a remote named <name> for the repository at <URL>. The command git fetch <name> can then be used to create and update remote-tracking branches <name>/<branch>. With -f option, git fetch <name> is run immediately after the remote information is set up. With --tags option, git fetch <name> imports every tag from the remote repository. With --no-tags option, git fetch <name> does not import tags from the remote repository. By default, only tags on fetched branches are imported (see git-fetch(1)).",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-d55fc69e2c80",
+      "document": "git-remote",
+      "section": "git-remote add",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "With -t <branch> option, instead of the default glob refspec for the remote to track all branches under the refs/remotes/<name>/ namespace, a refspec to track only <branch> is created. You can give more than one -t <branch> to track multiple branches without grabbing all branches. With -m <master> option, a symbolic-ref refs/remotes/<name>/HEAD is set up to point at remote’s <master> branch. See also the set-head command.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-ed716eae8e97",
+      "document": "git-remote",
+      "section": "git-remote add",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "When a fetch mirror is created with --mirror=fetch, the refs will not be stored in the refs/remotes/ namespace, but rather everything in refs/ on the remote will be directly mirrored into refs/ in the local repository. This option only makes sense in bare repositories, because a fetch would overwrite any local commits. When a push mirror is created with --mirror=push, then git push will always behave as if --mirror was passed.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-74740727c85e",
+      "document": "git-remote",
+      "section": "git-remote show",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Give some information about the remote <name>. With -n option, the remote heads are not queried first with git ls-remote <name>; cached information is used instead.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-7903af5ed8a5",
+      "document": "git-remote",
+      "section": "git-remote set-url",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Change URLs for the remote. Sets first URL for remote <name> that matches regex <oldurl> (first URL if no <oldurl> is given) to <newurl>. If <oldurl> doesn’t match any URL, an error occurs and nothing is changed. With --push, push URLs are manipulated instead of fetch URLs. With --add, instead of changing existing URLs, new URL is added. With --delete, instead of changing existing URLs, all URLs matching regex <URL> are deleted for remote <name>. Trying to delete all non-push URLs is an error.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-7bfed08c841a",
+      "document": "git-remote",
+      "section": "git-remote set-url",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "Note that the push URL and the fetch URL, even though they can be set differently, must still refer to the same place. What you pushed to the push URL should be what you would see if you immediately fetched from the fetch URL. If you are trying to fetch from one place (e.g. your upstream) and push to another (e.g. your publishing repository), use two separate remotes.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-20bb6557bc75",
+      "document": "git-remote",
+      "section": "git-remote · Exit Status",
+      "url": "https://git-scm.com/docs/git-remote",
+      "text": "On success, the exit status is 0. When subcommands such as add, rename, and remove can’t find the remote in question, the exit status is 2. When the remote already exists, the exit status is 3. On any other error, the exit status may be any other non-zero value.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-clone-9386d685760e",
+      "document": "git-clone",
+      "section": "git-clone · Description",
+      "url": "https://git-scm.com/docs/git-clone",
+      "text": "Clones a repository into a newly created directory, creates remote-tracking branches for each branch in the cloned repository (visible using git branch --remotes), and creates and checks out an initial branch that is forked from the cloned repository’s currently active branch. After the clone, a plain git fetch without arguments will update all the remote-tracking branches, and a git pull without arguments will in addition merge the remote master branch into the current master branch, if any (this is untrue when --single-branch is given; see below). This default configuration is achieved by creating references to the remote branch heads under refs/remotes/origin and by initializing remote.origin.url and remote.origin.fetch configuration variables.",
+      "guides": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-clone-c74d94301561",
+      "document": "git-clone",
+      "section": "git-clone --origin",
+      "url": "https://git-scm.com/docs/git-clone",
+      "text": "Instead of using the remote name origin to keep track of the upstream repository, use <name>. Overrides clone.defaultRemoteName from the config.",
+      "guides": [
+        "remote"
+      ]
+    },
+    {
+      "id": "pip-install-5516e27c4a64",
+      "document": "pip-install",
+      "section": "pip install -r, --requirement",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Install from the given requirements file. This option can be used multiple times.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-6de119d9350f",
+      "document": "pip-install",
+      "section": "pip install -c, --constraint",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Constrain versions using the given constraints file. This option can be used multiple times.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-acc5f9ea9110",
+      "document": "pip-install",
+      "section": "pip install -e, --editable",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Install a project in editable mode (i.e. setuptools \"develop mode\") from a local project path or a VCS url.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-15dc84395eda",
+      "document": "pip-install",
+      "section": "pip install --no-deps, --no-dependencies",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Don't install package dependencies.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-dedb8bdd90f0",
+      "document": "pip-install",
+      "section": "pip install --dry-run",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Don't actually install anything, just print what would be. Can be used in combination with --ignore-installed to 'resolve' the requirements.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-5d1fe24b82b2",
+      "document": "pip-install",
+      "section": "pip install -f, --find-links",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files. If a local path or file:// URL that's a directory, then look for archives in the directory listing. Links to VCS project URLs are not supported.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-df1870a9fae3",
+      "document": "pip-install",
+      "section": "pip install --no-index",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Ignore package index (only looking at --find-links URLs instead).",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-5083fbff717d",
+      "document": "pip-install",
+      "section": "pip install --require-hashes",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Require a hash to check each requirement against, for repeatable installs. This option is implied when any package in a requirements file has a --hash option.",
+      "guides": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "pip-install-51c6e875a7dc",
+      "document": "pip-install",
+      "section": "pip install --user",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Install to the Python user install directory for your platform. Typically ~/.local/, or %APPDATA%\\Python on Windows. (See the Python documentation for site.USER_BASE for full details.)",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-install-04f6f4472dbe",
+      "document": "pip-install",
+      "section": "pip install -t, --target",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Install packages into <dir>. By default this will not replace existing files/folders in <dir>. Use --upgrade to replace existing packages in <dir> with new versions.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-install-e2c212391548",
+      "document": "pip-install",
+      "section": "pip install --prefix",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "Installation prefix where lib, bin and other top-level folders are placed. Note that the resulting installation may contain scripts and other resources which reference the Python interpreter of pip, and not that of ``--prefix``. See also the ``--python`` option if the intention is to install packages into another (possibly pip-free) environment.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-install-5133fc23a92d",
+      "document": "pip-install",
+      "section": "pip install --python-version",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "text": "The Python interpreter version to use for wheel and \"Requires-Python\" compatibility checks. Defaults to a version derived from the running interpreter. The version can be specified using up to three dot-separated integers (e.g. \"3\" for 3.0.0, \"3.7\" for 3.7.0, or \"3.7.3\"). A major-minor version can also be given as a string without dots (e.g. \"37\" for 3.7.0).",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-show-68c0515aba64",
+      "document": "pip-show",
+      "section": "pip show description",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/",
+      "text": "Show information about one or more installed packages. The output is in RFC-compliant mail header format.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-show-42f9d5631c60",
+      "document": "pip-show",
+      "section": "pip show -f, --files",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/",
+      "text": "Show the full list of installed files for each package.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-list-6f7a86f40179",
+      "document": "pip-list",
+      "section": "pip list description",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "text": "List installed packages, including editables. Packages are listed in a case-insensitive sorted order.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-list-79fc9c150778",
+      "document": "pip-list",
+      "section": "pip list -l, --local",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "text": "If in a virtualenv that has global access, do not list globally-installed packages.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-list-8eb0d72d6336",
+      "document": "pip-list",
+      "section": "pip list --user",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "text": "Only output packages installed in user-site.",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-list-3fc979ed907f",
+      "document": "pip-list",
+      "section": "pip list --path",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "text": "Restrict to the specified installation path for listing packages (can be used multiple times).",
+      "guides": [
+        "interpreter"
+      ]
+    },
+    {
+      "id": "pip-list-4a43add35909",
+      "document": "pip-list",
+      "section": "pip list -e, --editable",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_list/",
+      "text": "List editable projects.",
+      "guides": [
+        "interpreter"
+      ]
+    }
+  ]
+}

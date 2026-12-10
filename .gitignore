@@ -54,3 +54,5 @@ pnpm-debug.log*
 Thumbs.db
 *.swp
 *.swo
+~$*
+.pytest_cache/

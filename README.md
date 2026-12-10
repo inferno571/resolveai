@@ -1,47 +1,37 @@
 # ResolveAI
 
-ResolveAI helps a coding lab keep the fixes that work on its machines. Students paste an error, run a diagnostic check and keep a shareable issue with their attempts. A teaching assistant can review the issue and publish a short solution for the next student.
+ResolveAI helps students troubleshoot common Python, pip and Git lab errors. Paste terminal output, run a diagnostic check and compare the result with the expected output. Each step includes a link to the manual that supports it.
 
-## Run the workspace
+## Windows desktop
 
-On Windows, double-click **Start-ResolveAI.cmd** in the project folder. It installs any missing core dependencies, builds the web app and opens **http://127.0.0.1:8765**. The launcher displays the TA desk key. Keep the launcher window open while using the app. First-time setup needs Python 3.10+, Node 22.12+ and access to the package registries.
+Double-click **ResolveAI.exe** in this project to use your existing configuration. To use it on another Windows x64 PC, extract **dist/ResolveAI-Windows.zip** and open **ResolveAI.exe** inside the extracted folder. Keep the runtime files together. The portable build includes Python and the compiled interface and opens a dedicated Microsoft Edge application window.
 
-For development, open two terminals:
+On **Diagnose**, describe a symptom and click **Troubleshoot**. For example, choose **Silent headphones**. ResolveAI proposes a sound output check and shows what it reads. **Allow** runs the check once and displays the Windows reading. **Decline** continues with the original report alone. The permission card lets you choose whether the text model receives the reading for interpretation.
 
-```bash
-cd backend
-python -m venv .venv
-# Activate .venv first. On Windows use .venv\Scripts\activate.
-pip install -r requirements-lab.txt
-uvicorn main:app --port 8000
-```
+Under **Check my setup**, you can also choose a check and run it manually. The results stay on the device until you choose **Use reading in diagnosis** and submit the report with AI enabled. Checks use Windows APIs or fixed PowerShell scripts. **Check again** compares two readings in the current view. The Python probe uses the specified local interpreter and checks standard paths without importing the module. Editable installs, user-site packages and custom IDE paths can require a manual import check.
 
-```bash
-cd frontend
-npm ci
-npm run dev
-```
+Open **Check my setup → Provider keys** for Gemini and OpenRouter credentials. Under **Diagnose → Text model**, choose Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite or NVIDIA via OpenRouter. ResolveAI remembers your choice. To change providers, choose another model. The selected model handles check selection, guide matching and text diagnosis. The result shows the model that answered. Windows protects saved keys for the current account. The portable archive contains no personal keys. Open **Diagnose → Live Troubleshooter** to start a voice or screen-sharing session. It accepts typed questions and optional microphone input, plays spoken answers, and can send one frame per second from a selected window or screen. Use **Stop sharing**, **Mute microphone** or **End session** at any time. Live Troubleshooter can request a Windows check. Each request needs your approval before the app reads the PC and sends its result to the session. Voice and screen sharing require a Google key with Live API access. If the session fails, choose **Use NVIDIA text troubleshooting**. [Gemini Live](https://ai.google.dev/gemini-api/docs/live-api)
 
-The Vite dev server proxies API requests to port 8000. To see your local TA key, run `python launch_lab.py --show-key` in the backend environment. Set `LAB_TA_KEY` in the backend environment or .env for a shared installation. Point `SQLITE_DB_PATH` to durable storage there. The default launcher listens on the local machine. A shared lab deployment requires a network-accessible host. Docker Compose serves the web app on port 80 and persists data through the backend data mount.
+To rebuild on Windows with the project dependencies installed, run `backend\.venv\Scripts\python.exe desktop\build.py`. This uses the installed CPython runtime, npm and the Windows .NET Framework C# compiler.
 
-## Walk through a lab issue
+## Browser version
 
-1. On Diagnose, load **Python import error** and submit it.
-2. Run the displayed IDE and terminal checks. Paste their executable paths. The workspace gives a different next step when the paths match and when they differ.
-3. Record an attempt. Select **Worked for me** or **Ask a TA**. Both enter the review queue. Each issue link can be reopened in another tab.
-4. Open **TA desk**, enter the key and open the issue. Review the log and attempts. Write the public title and the exact fix before selecting **Approve for this lab**.
-5. Open a separate browser profile, submit the same import error and inspect **Why this step?**. The case now appears as a TA-approved fix. In **Lab fixes**, it is searchable alongside the reference guides.
+Double-click **Start-ResolveAI.cmd** on Windows or run `bash Start-ResolveAI.command` on macOS. First setup requires Python 3.10+, Node 22.12+ and internet access for dependencies. The launcher opens a browser and prints the local address. Keep the launcher window open during the demo. If Windows denies or occupies the preferred port, the launcher automatically tries another local port and opens that address.
 
-Issue links give read access to the log and attempts. Only the creating browser can update student progress. Clearing browser storage loses access to that browser’s history. Publication copies the TA’s title and solution and the environment into the shared library. Older saved diagnoses remain available at their original links with the fields previously recorded.
+## One walkthrough
 
-## Diagnosis and evaluation
+Choose **Python import error**, then **Diagnose error**. Print the interpreter path in the failing IDE and in the terminal where the package was installed. Paste both paths into **Compare your results**. Different paths suggest checking the IDE's interpreter selection. Matching paths suggest checking the package installation and import name. The comparison uses the supplied path strings. The app never runs the pasted command.
 
-The ten built-in Python, pip and Git guides work without a model. Each check has an expected result and an exact guide passage. The 55 starter cases are reference material. Only a TA-reviewed issue receives the lab approval label.
+Under **Why this step?**, open the Python reference for `sys.executable`. After verifying a fix yourself, choose **Record my fix**. The same browser can recall that note for the same matched error line. Notes are personal observations, so check the project environment before reusing them.
 
-For an unfamiliar error, the workspace tries the configured model with manuals and similar cases. If inference is unavailable, it searches the case references and can hand the issue to a TA. To enable dense retrieval and model-backed comparisons, install the full stack in the backend environment with `pip install -r requirements.txt`, set `OPENROUTER_API_KEY` in `backend/.env` for the default `nvidia/nemotron-3-ultra-550b-a55b:free` model (or set `LLM_PROVIDER=ollama` for local inference) and run `python -m data.seed_loader`. Ollama requires the configured model to be installed and running. The embedding model is fetched at first use.
+## Sources and retrieval
 
-**TA desk → Evaluation** runs the same prompt in four modes using one provider. Inspect the cited passages, reproduce the proposed fix and grade both the outcome and source support. The comparison reports run time and aggregates the reviewer’s grades for each provider in this browser. Unavailable runs show an error.
+The offline index contains 203 passages from 30 references. These include 196 Python, pip and Git manual excerpts and seven lab notes drawn from GCC, SQLite, PostgreSQL, Microsoft Learn, Texas Instruments and Wokwi documentation. The six guides cover missing imports, indentation, invalid JSON, missing requirements files, working outside a Git repository and an existing Git remote. Expand **Why this step?** for a retrieved passage and its upstream link. Use **Sources** to search the full collection.
 
-## Verification
+See [RAG_PIPELINE.md](RAG_PIPELINE.md) for all source URLs, dataset counts, a worked diagnosis, method citations, the retrieval benchmark and its limitations. With a Gemini or OpenRouter key configured through **Configure-API.cmd**, AI is enabled by default. Unfamiliar errors get generated diagnostic checks. Describe the problem on your own PC. For coursework, choose a lab subject to get subject-specific checks online or offline. The normal demo works locally without a key.
 
-Run `npm run build` and `npm run lint` in frontend. Run `python -m pytest tests` in backend with the development dependencies installed. The workflow tests cover every guide, saved links, different interpreter paths, owner permissions, concurrent approval, reuse by another student and filtering of invalid model citations. Ten additional checks reproduce errors in temporary Python and Git environments. The externally managed environment exercise uses a temporary marker file.
+## Verify
+
+In `backend`, run `python -m pip install -r requirements.txt pytest` and `python -m pytest`. In `frontend`, use `npm ci`, `npm run build` and `npm run lint`. For development, use `python -m flask --app main run --port 8000` and `npm run dev` in the respective folders.
+
+[DEMO.md](DEMO.md) contains a short presentation walkthrough. Earlier reports and the broader lab workspace are in `archive/resolveai/`. Their feature lists describe the earlier version.

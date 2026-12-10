@@ -1,0 +1,91 @@
+{
+  "sources": [
+    {
+      "id": "rfc",
+      "publisher": "RFC Editor",
+      "title": "RFC 4180",
+      "subtitle": "Common Format and MIME Type for CSV Files",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2"
+    },
+    {
+      "id": "csv",
+      "publisher": "Python 3.14",
+      "title": "csv",
+      "subtitle": "CSV File Reading and Writing",
+      "url": "https://docs.python.org/3.14/library/csv.html"
+    },
+    {
+      "id": "codecs",
+      "publisher": "Python 3.14",
+      "title": "codecs",
+      "subtitle": "Codec registry and base classes",
+      "url": "https://docs.python.org/3.14/library/codecs.html#encodings-and-unicode"
+    }
+  ],
+  "passages": [
+    {
+      "id": "width",
+      "source": "rfc",
+      "section": "§2 · Record width",
+      "note": "The header and each subsequent record should have the same field count.",
+      "terms": "row width uneven ragged missing extra fields columns shifted shorter longer inconsistent mismatch",
+      "anchor": ""
+    },
+    {
+      "id": "quotes",
+      "source": "rfc",
+      "section": "§2 · Quoted fields",
+      "note": "Enclose a field in double quotes when its contents include a comma, a line break or a double quote. Inside a quoted field, write a literal double quote twice.",
+      "terms": "malformed quotation quoting quotes unclosed unterminated escaped newline multiline comma split address",
+      "anchor": ""
+    },
+    {
+      "id": "header",
+      "source": "csv",
+      "section": "DictReader",
+      "note": "When field names are omitted, DictReader takes its dictionary keys from the first row.",
+      "terms": "duplicate repeated blank empty unnamed column headers header names dictionary keys missing heading",
+      "anchor": "#csv.DictReader"
+    },
+    {
+      "id": "delimiter",
+      "source": "csv",
+      "section": "Dialect.delimiter",
+      "note": "A dialect sets the character that divides a record into fields. Python’s default is a comma.",
+      "terms": "semicolon tab pipe tsv separator delimiter one column instead of several separated delimiters",
+      "anchor": "#csv.Dialect.delimiter"
+    },
+    {
+      "id": "bom",
+      "source": "codecs",
+      "section": "UTF-8 signature",
+      "note": "The utf-8-sig decoder skips the leading EF BB BF byte sequence. A plain UTF-8 reader can expose it as a character at the start of the first field.",
+      "terms": "bom hidden invisible byte order mark signature first header strange character ef bb bf utf-8-sig",
+      "anchor": ""
+    },
+    {
+      "id": "encoding",
+      "source": "codecs",
+      "section": "Text encodings",
+      "note": "Bytes alone do not reliably identify the original character encoding. A byte sequence can be invalid for UTF-8.",
+      "terms": "encoding invalid utf8 utf-8 decode unicode encoding bytes corrupted latin1 charset decoding",
+      "anchor": ""
+    },
+    {
+      "id": "whitespace",
+      "source": "rfc",
+      "section": "§2 · Spaces in fields",
+      "note": "Spaces belong to the field value and should be preserved when reading a record.",
+      "terms": "whitespace trim leading trailing spaces padding values",
+      "anchor": ""
+    },
+    {
+      "id": "line",
+      "source": "csv",
+      "section": "Reader.line_num",
+      "note": "A reader counts physical lines consumed. One record can span several lines.",
+      "terms": "physical line numbers multiline record spans multiple lines count location",
+      "anchor": "#csv.csvreader.line_num"
+    }
+  ]
+}

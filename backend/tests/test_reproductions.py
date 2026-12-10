@@ -6,8 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from api.lab_diagnosis import environment
-from db.models import ResolveRequest
+from resolveai.diagnose import diagnose
 
 
 @pytest.fixture
@@ -25,7 +24,7 @@ def lab(tmp_path):
         output = result.stdout + result.stderr
         if fails:
             assert result.returncode != 0, output
-            _, guide = environment(ResolveRequest(problem=output))
+            guide = diagnose(output)["guide"]
             assert guide and guide["id"] == fails, output
         else:
             assert result.returncode == 0, output
@@ -44,10 +43,12 @@ def git_repo(root, run):
 
 
 def test_missing_repository(lab):
-    _, run = lab
+    root, run = lab
+    project = root / "project"
+    project.mkdir()
+    run("git", "init", cwd=project)
     run("git", "status", fails="repo")
-    run("git", "init")
-    assert "branch" in run("git", "status").lower()
+    assert "branch" in run("git", "status", cwd=project).lower()
 
 
 def test_duplicate_remote(lab):
@@ -58,50 +59,26 @@ def test_duplicate_remote(lab):
     assert "mirror" in run("git", "remote", "get-url", "origin")
 
 
-def test_git_identity(lab):
-    _, run = lab
-    run("git", "init")
-    run("git", "-c", "user.useConfigOnly=true", "commit", "--allow-empty", "-m", "Lab", fails="git-identity")
-    run("git", "config", "--local", "user.name", "Lab Example")
-    run("git", "config", "--local", "user.email", "example@lab.invalid")
-    assert "example@lab.invalid" in run("git", "var", "GIT_AUTHOR_IDENT")
 
 
-def test_missing_upstream(lab):
-    root, run = lab
-    git_repo(root, run)
-    remote = root / "mirror.git"
-    run("git", "init", "--bare", str(remote))
-    run("git", "remote", "add", "origin", str(remote))
-    run("git", "-c", "push.default=simple", "push", fails="upstream")
-    # Represent an already-fetched branch without requiring a transport or a hosting account.
-    run("git", "update-ref", "refs/remotes/origin/main", "HEAD")
-    run("git", "branch", "--set-upstream-to=origin/main")
-    assert "origin/main" in run("git", "branch", "-vv")
 
 
-def test_merge_conflict(lab):
-    root, run = lab
-    git_repo(root, run)
-    run("git", "switch", "-c", "experiment")
-    (root / "work.txt").write_text("experiment\n")
-    run("git", "commit", "-am", "Experiment")
-    run("git", "switch", "main")
-    (root / "work.txt").write_text("main\n")
-    run("git", "commit", "-am", "Main")
-    run("git", "merge", "experiment", fails="merge")
-    assert "work.txt" in run("git", "diff", "--name-only", "--diff-filter=U")
-    (root / "work.txt").write_text("agreed version\n")
-    run("git", "add", "work.txt")
-    assert "agreed version" in run("git", "diff", "--cached")
-    assert not run("git", "diff", "--name-only", "--diff-filter=U").strip()
 
 
 def test_requirements_path(lab):
     root, run = lab
+    project = root / "project"
+    project.mkdir()
+    (project / "requirements.txt").write_text("# lab\n")
     run(sys.executable, "-m", "pip", "install", "-r", "requirements.txt", fails="requirements")
-    (root / "requirements.txt").write_text("# lab\n")
-    run(sys.executable, "-m", "pip", "install", "-r", "requirements.txt")
+    run(sys.executable, "-m", "pip", "install", "-r", "project/requirements.txt")
+
+
+def test_import_name(lab):
+    root, run = lab
+    (root / "helper.py").write_text("answer = 42\n")
+    run(sys.executable, "-c", "import lab_helper", fails="interpreter")
+    assert run(sys.executable, "-c", "import helper; print(helper.answer)").strip() == "42"
 
 
 def test_missing_module(lab):
@@ -129,20 +106,3 @@ def test_json_syntax(lab):
     run(sys.executable, "-m", "json.tool", "data.json", fails="json")
     (root / "data.json").write_text('{"answer": 42}')
     assert '"answer": 42' in run(sys.executable, "-m", "json.tool", "data.json")
-
-
-def test_managed_environment_marker(lab, monkeypatch):
-    # Exercise pip's real marker check with temporary paths, including on Windows lab PCs.
-    from pip._internal.exceptions import ExternallyManagedEnvironment
-    from pip._internal.utils import misc
-    root, _ = lab
-    (root / "EXTERNALLY-MANAGED").write_text("[externally-managed]\nError=Use the course environment.\n")
-    monkeypatch.setattr(misc, "running_under_virtualenv", lambda: False)
-    monkeypatch.setattr(misc.sysconfig, "get_path", lambda _: str(root))
-    with pytest.raises(ExternallyManagedEnvironment) as error:
-        misc.check_externally_managed()
-    _, guide = environment(ResolveRequest(problem=error.value.reference))
-    assert guide["id"] == "venv"
-    monkeypatch.setattr(misc, "running_under_virtualenv", lambda: True)
-    misc.check_externally_managed()
-

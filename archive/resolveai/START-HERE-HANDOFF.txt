@@ -1,0 +1,91 @@
+RESOLVEAI - TEAMMATE HANDOFF
+Prepared 22 November 2026
+
+START HERE
+This folder contains the full updated project, including new files and the built
+frontend. It extends the original RAG + CBR + LLM project. No changes were pushed
+to GitHub. The original repository is https://github.com/inferno571/resolveai.
+Base commit: 4d65c22b0dd24320579662345a1521dff0e929cf
+Work was developed locally on feat/assignment-mentor.
+
+RUN
+1. Extract the archive to a new folder.
+2. Windows: double-click Start-ResolveAI.cmd.
+   macOS: open Terminal in the extracted folder and run:
+   bash Start-ResolveAI.command
+3. First setup needs Python 3.10+, Node 22.12+, and internet for dependencies.
+4. The launcher opens http://127.0.0.1:8765 and prints the TA desk key.
+   Keep that terminal open. The sample data is created on first startup.
+5. Read README.md for full setup and DEMO.md for the presentation walkthrough.
+
+WHAT WAS ADDED
+- Assignment mentor: six sample assignments, 18 reference sections, and 18
+  illustrative cases. Retrieval is scoped to the selected assignment.
+- Evidence workbench: view assignment passages, cases, and case-match components.
+- Case Learning Replay: save original evidence, approve a student fix through
+  the TA desk, and retrieve again to see the newly retained case.
+- TA approval preserves reviewed symptoms, attempts, and verification evidence.
+- Evaluation runs, failures, and grades persist on the backend and can be exported.
+- Fixes to startup source loading, chunking, embedding usage, matching guards,
+  citation validation, and readiness reporting.
+- A real, controlled CSV error/fix reproduction: python demo/csv_bom_demo.py.
+
+API CONFIGURATION - STILL NEEDED
+No API key is included. Run Configure-API.cmd on Windows, or
+bash Configure-API.command on macOS. Enter a fresh OpenRouter key locally.
+Then use TA desk > Demo readiness > Test live generation. Check that the configured
+OPENROUTER_MODEL is available to your account; change it in backend/.env if needed.
+Enable 'Explain with the configured AI' in the assignment mentor to use generation.
+Reference guidance works without a key and is clearly labeled as preset guidance.
+
+SEMANTIC RETRIEVAL
+Default: BM25 keyword retrieval and weighted lexical case matching.
+For BGE embeddings + Chroma hybrid retrieval, activate the backend virtual
+environment, install requirements.txt, run python -m data.seed_loader, set
+DENSE_RETRIEVAL_ENABLED=true in backend/.env, and restart. Initial indexing
+requires the embedding-model download. README.md has the full procedure.
+
+WHERE TO CONTINUE DEVELOPMENT
+backend/mentor/                 Assignment storage, retrieval, replay, evaluation
+backend/data/sample_assignments.json  Sample assignment pack
+frontend/src/pages/MentorPage.tsx     Assignment UI and evidence/replay UI
+frontend/src/pages/DemoDesk.tsx       Readiness and export controls
+backend/db/lab.py                    Student workflow and reviewed case retention
+backend/llm/orchestrator.py          Model prompts and evidence checks
+backend/tests/test_mentor.py        New behavior tests
+
+NEXT WORK
+1. Configure and verify live AI on the presentation laptop.
+2. Rehearse DEMO.md, including the reproducible CSV failure/fix.
+3. Obtain authorized college assignments; plan import/version handling before
+   replacing samples. Existing saved assignment versions are not overwritten
+   simply by editing the JSON file and restarting.
+4. Run a controlled four-mode evaluation and use actual results in the report.
+5. Keep the original saved evidence intact when showing learning through Replay.
+   After one rehearsal, the approved case already exists; use a separate rehearsal
+   database for a fresh before/after demonstration, not deletion of real lab data.
+
+CONTINUE IN YOUR EXISTING GIT REPOSITORY
+Keep a backup and create a new branch first. Compare this folder with your current
+checkout before copying changes, especially if you committed more work after the
+base commit above. Preserve your local backend/.env and databases. This archive
+has no .git directory; it does not include Git history or connect itself to GitHub.
+Commit the reviewed source changes from your existing checkout.
+
+VERIFICATION ALREADY PERFORMED (21 NOVEMBER BUILD)
+- 60 backend tests passed; frontend build and lint passed.
+- Real BGE/Chroma integration indexed 85 chunks and passed scoped retrieval checks.
+- Browser student -> TA approval -> Replay flow verified, plus mobile layout.
+- CSV fixture reproduced KeyError and verified utf-8-sig decoding as its fix.
+- Live hosted generation was NOT verified without the new API key.
+- Windows launcher and Docker were NOT runtime-tested on this Mac.
+
+IMPORTANT SCOPE
+Samples are illustrative, not college-approved assignments. Replay demonstrates
+case-memory growth, not model retraining or measured accuracy improvement. Exact
+quote checks do not guarantee semantic correctness. This is a practice workspace,
+not an exam lockdown system. Do not claim these capabilities in the viva.
+
+EXCLUDED FROM THIS ZIP
+API keys, .env, databases/student sessions, .git history, node_modules, Python
+virtual environments, downloaded embedding models, and local machine paths.

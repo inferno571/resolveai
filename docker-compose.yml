@@ -1,31 +1,14 @@
-version: '3.8'
-
 services:
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    build: ./backend
     ports:
       - "8000:8000"
     env_file:
       - path: ./backend/.env
         required: false
-    environment:
-      - LLM_PROVIDER=openrouter
-      - OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
-      - LAB_TA_KEY=${LAB_TA_KEY:-}
-      - HOST=0.0.0.0
-      - PORT=8000
-    volumes:
-      - ./backend/data:/app/data
-    restart: unless-stopped
-
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    build: ./frontend
     ports:
       - "80:80"
     depends_on:
       - backend
-    restart: unless-stopped

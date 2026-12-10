@@ -1,0 +1,65 @@
+[
+  {
+    "workspace": "Programming lab",
+    "id": "gcc-stages",
+    "publisher": "GCC",
+    "title": "GCC overall options",
+    "section": "Compile and link stages",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+    "text": "A GCC or G++ build can stop after compilation and assembly. With -c, the compiler produces an object file. Linking those objects into an executable is a separate step. If compilation succeeds but the full build reports an undefined reference, inspect the link command and its inputs."
+  },
+  {
+    "workspace": "Database lab",
+    "id": "sqlite-constraints",
+    "publisher": "SQLite",
+    "title": "SQLite PRAGMA reference",
+    "section": "Foreign key constraint checks",
+    "url": "https://sqlite.org/pragma.html#pragma_foreign_key_check",
+    "text": "In SQLite, PRAGMA foreign_key_check reports stored rows that violate foreign key constraints. Each result identifies the child table and the referenced parent table. A rejected INSERT can leave the database unchanged, so an empty result after a failed insert does not establish that the attempted parent key existed."
+  },
+  {
+    "workspace": "Database lab",
+    "id": "postgres-ready",
+    "publisher": "PostgreSQL",
+    "title": "PostgreSQL pg_isready",
+    "section": "Server connection readiness",
+    "url": "https://www.postgresql.org/docs/19/app-pg-isready.html",
+    "text": "Use pg_isready with the PostgreSQL host and port from the lab configuration. Its status distinguishes a server accepting connections, a server rejecting connections, and a server that gives no response. A readiness result alone does not verify the application user's password or permissions."
+  },
+  {
+    "workspace": "Networks lab",
+    "id": "windows-ipconfig",
+    "publisher": "Microsoft Learn",
+    "title": "Windows ipconfig",
+    "section": "Adapter address, subnet and gateway",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+    "text": "Run ipconfig to read the IP address, subnet mask and default gateway for each Windows adapter. Compare the active adapter with the lab assignment. Use ipconfig /all for the full TCP/IP configuration when investigating DHCP or DNS settings."
+  },
+  {
+    "workspace": "Networks lab",
+    "id": "windows-nslookup",
+    "publisher": "Microsoft Learn",
+    "title": "Windows nslookup",
+    "section": "DNS name resolution",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+    "text": "For a DNS lookup, give nslookup the hostname from the exercise. An optional second argument selects the DNS server to query. Compare the returned address or lookup error with the expected record when a lab hostname fails to resolve."
+  },
+  {
+    "workspace": "Digital electronics lab",
+    "id": "ti-nand",
+    "publisher": "Texas Instruments",
+    "title": "SN74HC00 data sheet",
+    "section": "Two-input NAND truth table",
+    "url": "https://www.ti.com/product/SN74HC00",
+    "text": "The SN74HC00 contains four independent two-input NAND gates. For a single gate the output should be low when both inputs are high. It should be high for the other three input combinations. Compare the simulated output with these four rows to locate a truth-table mismatch."
+  },
+  {
+    "workspace": "Digital electronics lab",
+    "id": "wokwi-analyzer",
+    "publisher": "Wokwi",
+    "title": "Wokwi logic analyzer",
+    "section": "Waveforms and trigger settings",
+    "url": "https://docs.wokwi.com/parts/wokwi-logic-analyzer",
+    "text": "The simulated logic analyzer records digital transitions on channels D0 through D7. If a waveform is missing, check the connected channel and the trigger settings. Edge triggering waits for a transition on the selected pin. Channel names help identify signals in the saved VCD waveform."
+  }
+]

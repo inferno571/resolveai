@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ide-environment",
+    "guide": "interpreter",
+    "context": "Package installed in a different interpreter or virtual environment. Import failed in the IDE.",
+    "observed": "A course module was available inside a project environment. Importing it with the other Python executable failed.",
+    "outcome": "Running the import with the project interpreter returned the module’s expected value."
+  },
+  {
+    "id": "import-name",
+    "guide": "interpreter",
+    "context": "Local module filename typo. Import name differs from the project file.",
+    "observed": "The exercise contained helper.py, while the script tried to import lab_helper.",
+    "outcome": "Changing the import to helper loaded the existing file in the same interpreter."
+  },
+  {
+    "id": "outside-worktree",
+    "guide": "repo",
+    "context": "git status outside the project repository folder",
+    "observed": "Running git status from the parent folder of a repository produced the missing-repository error.",
+    "outcome": "Running git status inside the existing repository printed its branch."
+  },
+  {
+    "id": "requirements-location",
+    "guide": "requirements",
+    "context": "pip could not open requirements.txt from current directory",
+    "observed": "pip ran one folder above the project’s requirements.txt.",
+    "outcome": "Passing the relative path project/requirements.txt let pip read the file."
+  },
+  {
+    "id": "existing-origin",
+    "guide": "remote",
+    "context": "git remote origin already exists duplicate",
+    "observed": "The repository already had an origin. Adding the same name again failed.",
+    "outcome": "git remote get-url origin showed that the existing name already pointed to the intended destination."
+  },
+  {
+    "id": "indent-block",
+    "guide": "indent",
+    "context": "indentationerror expected an indented block tabs spaces",
+    "observed": "The print statement after an if line started at the left margin.",
+    "outcome": "Indenting the statement put it inside the block. The script printed 42."
+  },
+  {
+    "id": "json-quotes",
+    "guide": "json",
+    "context": "jsondecodeerror expecting property name enclosed in double quotes invalid json syntax",
+    "observed": "A JSON object used single quotes around its key.",
+    "outcome": "Replacing the key’s quotes with double quotes let the JSON validator print the parsed object."
+  }
+]

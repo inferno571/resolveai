@@ -1,0 +1,92 @@
+# Chapter 5. Results and Discussion
+## 5.1 Result Analysis
+The expected section ranked first for 8 of 12 queries (66.7%). It appeared within the first three results for 11 of 12 (91.7%). Three targets ranked second. None ranked third. Showing the next two candidates therefore recovered three additional target sections on this benchmark. Figure 5.1 groups the twelve outcomes into mutually exclusive positions.
+!ranks.png|Figure 5.1  Position of the expected section across twelve benchmark queries|15.8
+A query about the executable running a script ranked sys.executable second. The first result concerned tabnanny. A more consequential miss asked about the environment prefix of the base interpreter. The top three were “How venvs work”, sys.prefix and pip install --prefix. The intended sys.base_prefix passage did not appear. The results share terminology with the query, but describe different objects. This suggests testing identifier-aware synonyms and checking whether they introduce new false matches.
+The 60 passing backend tests cover behaviours selected by the project team. They are a regression measure, not 60 independent successful repairs. No cloud response-time, energy-use or user-satisfaction figures were collected.
+===
+## 5.2 Comparison with Project Objectives
+@Table 5.1  Acceptance criteria compared with measured outcomes
+Objective | Evidence | Interpretation
+O1. Reference retrieval | 11 of 12 within top three, against a target of 9 | Met on the fixed set. The base-prefix query remained a miss.
+O2. Approval before measurement | Zero reads in planning and one read in the approved-check test | Met for the instrumented path. Hardware availability is separate.
+O3. Offline lab evidence | Four workspace tests matched their expected first document | Met on the four samples. Wider topic coverage is unmeasured.
+O4. Manual model routing | Route tests exercise pinned choices and reject the former Auto value | Met under controlled provider responses. Live availability depends on account and network.
+## 5.3 Economic Analysis
+@Table 5.2  Bill of materials and deployment resources
+Resource | Quantity or measurement | Cost treatment
+Windows PC and Edge | One existing machine | Reused equipment. No new hardware purchase assumed.
+Portable application | One Windows zip, about 15.2 MiB | Local storage allocation. Extracted files require additional space.
+Local corpus and search | 203 passages, 30 references | Packaged with the application. Local retrieval incurs no model-call charge.
+Cloud text or live services | Optional requests and media sessions | Variable by provider, account and usage. No invoice or usage total was available.
+A lab can run the offline demonstration with its existing equipment. A deployment budget should separately account for staff time to update documentation, maintain Windows compatibility and review check definitions. A reproducible estimate for cloud use requires request counts, token or audio duration and the chosen provider’s tariff. These quantities were not logged for this evaluation.
+===
+## 5.4 Comparison with Existing Solutions and Standards Available
+A manual search is an appropriate baseline when a student knows the relevant command. Searching for git remote get-url returned the intended section first in this benchmark. ResolveAI adds the step of linking a symptom to a diagnostic check and showing its supporting passage. It still relies on the upstream manual for authoritative command semantics.
+A general chat assistant can propose several explanations for a missing import. Without a user-supplied reading or an authorised connector, it has no measurement of the local interpreter. ResolveAI makes this distinction visible by giving readings a separate place in the interface and requiring approval before its desktop runner collects them. The current prototype has a smaller action catalogue than a general remote support tool.
+Windows Settings provides direct controls for audio output. ResolveAI can identify the default endpoint and send the student to the relevant control. This can make the initial investigation easier to explain, but the Windows panel remains the place to select an output and test whether sound is audible.
+The design can be assessed against engineering properties such as explicit consent, least privilege, source attribution and reproducibility. For this build, evidence consists of the registered checks, the validation of desktop requests, the preserved source links and the repeatable tests. No external security audit, accessibility certification or compliance assessment has been carried out. Comparative claims about time saved or help-desk workload would require matched user tasks and an independent baseline.
+===
+# Chapter 6. Conclusion and Future Scope
+## 6.1 Summary of Achievements
+ResolveAI connects a student’s symptom report with an inspectable reference and, for supported Windows issues, an approved local reading. The delivered product includes an offline source catalogue, four lab workspaces, a desktop check runner, explicit text-model selection and a live troubleshooting interface. The expected source appeared within three results for eleven of twelve benchmark questions. One well-defined miss shows where the next retrieval improvement should be tested.
+## 6.2 Societal Impact, Sustainability, Ethics and Compliance
+Students can practise interpreting an observation instead of treating a fluent explanation as a confirmed fault. Working offline also lets a lab demonstrate the retrieval method without distributing provider credentials. The institution should set its own rules for reports, screenshots and microphone use. The project provides user controls and attribution, while deployment policy and account administration remain institutional responsibilities.
+## 6.3 Limitations
+The evidence set is small and unevenly distributed. Programming has a broad manual snapshot, whereas the three other labs each have two linked notes. Exact terms are favoured by the lexical ranker. English-only sample queries and component-level tests do not establish usability for all learners. Provider tests isolate routing with simulated responses, and physical sound or circuit behaviour requires independent observation.
+## 6.4 Future Work
+First, expand each lab with instructor-reviewed sources and held-out questions. Include near-miss terms such as sys.prefix and sys.base_prefix. Second, compare lexical retrieval with a hybrid alternative using the same fixed corpus and relevance judgements. Third, run a consented, counterbalanced student study with equivalent broken exercises. Measure verified repair, elapsed time, citation support and ability to explain the fix. Record resource use separately before drawing conclusions about cost or sustainability.
+===
+# References
+[1] E. Kasneci et al., “ChatGPT for good? On opportunities and challenges of large language models for education,” Learning and Individual Differences, vol. 103, Art. no. 102274, 2023, doi: 10.1016/j.lindif.2023.102274.
+[2] C. K. Lo, “What is the impact of ChatGPT on education? A rapid review of the literature,” Education Sciences, vol. 13, no. 4, Art. no. 410, 2023, doi: 10.3390/educsci13040410.
+[3] L. Yan et al., “Practical and ethical challenges of large language models in education: A systematic scoping review,” British Journal of Educational Technology, vol. 55, no. 1, pp. 90–112, 2024, doi: 10.1111/bjet.13370.
+[4] Z. Ji et al., “Survey of hallucination in natural language generation,” ACM Computing Surveys, vol. 55, no. 12, Art. no. 248, 2023, doi: 10.1145/3571730.
+[5] P. Lewis et al., “Retrieval-augmented generation for knowledge-intensive NLP tasks,” in Advances in Neural Information Processing Systems, vol. 33, 2020, pp. 9459–9474.
+[6] S. Robertson and H. Zaragoza, “The probabilistic relevance framework: BM25 and beyond,” Foundations and Trends in Information Retrieval, vol. 3, no. 4, pp. 333–389, 2009, doi: 10.1561/1500000019.
+[7] Jaypee Institute of Information Technology, Noida, “Course description,” B.Tech. Semester 8, AY 2019–20, B.Tech. CSE programme-specific outcomes. [Online]. Available: https://www.jiit.ac.in/sites/default/files/1920_Sem8-BT-IT.pdf. Accessed: Nov. 23, 2026.
+===
+# Appendix A. Benchmark Results
+The rank is the first returned section matching both the expected document and the benchmark’s section substring. A dash indicates that the designated section was absent from the three returned passages. The short query descriptions below follow the order of the executable benchmark.
+@Table A.1  Query-level results against the frozen document index
+Query or task | Expected section | Rank
+Executable that runs the script | sys.executable | 2
+Script directory in module path | The Module Search Path | 1
+Base interpreter environment prefix | sys.base_prefix | —
+Path.is_file for regular files | Path.is_file | 1
+Line and column of JSON error | JSONDecodeError | 1
+Inconsistent tabs and indentation | tabnanny | 2
+Root directory of working tree | git-rev-parse --show-toplevel | 1
+Get the URL of origin | git-remote get-url | 1
+Short branch status | git-status --branch | 1
+Install from requirements file | pip install --requirement | 1
+Show installed package files | pip show --files | 1
+List editable packages | pip list --editable | 2
+Reproduction from the project root requires the backend dependencies. Run python backend/tools/evaluate_retrieval.py for the twelve ranks. Run python -m pytest -q backend/tests for the regression suite. The tested environment used Python 3.12.10, Flask 3.1.3 and pytest 9.1.1.
+===
+# Annexure A. Programme Outcomes and Product Evidence
+## A.1 PO and PSO Mapping
+@Table AN.1  Proposed mapping from programme outcomes to project evidence
+Outcome | Technical task | Evidence for assessment
+PO1. Engineering knowledge | Apply term frequency and document-length normalisation | Equations (3.1)–(3.3) and the implemented ranker
+PO2. Problem analysis | Distinguish a fault hypothesis from an observed system state | Interpreter and audio troubleshooting examples
+PO3. Design of solutions | Separate planning, permission and measurement | System architecture and approval workflow
+PO4. Investigation | Define reference targets and analyse a retrieval miss | Twelve-query benchmark and Appendix A
+PO5. Modern tool usage | Integrate Windows readings, a local web interface and tests | Portable product and regression suite
+PSO1. Algorithms and data structures | Select, implement and evaluate lexical retrieval for lab reports | Indexed term counts, ranked passages and query-level evaluation
+The PSO1 mapping follows JIIT’s published B.Tech. CSE description of algorithm and data-structure selection [7]. This proposed mapping is available for departmental review against the current cohort’s outcome sheet.
+## A.2 Outcome of the Project
+The outcome is a working Windows software product. The portable distribution contains ResolveAI.exe, its runtime, the compiled interface and the backend. Figure 4.1 records the interface. A reproducible demonstration is to choose Database lab, load the SQLite constraint sample, run offline diagnosis and inspect the linked SQLite passage. A second demonstration uses the Silent headphones sample and the Allow and Decline paths.
+===
+# Annexure B. Sustainability and Team Contributions
+## B.1 Sustainability Statement
+The four workspaces share one small local index. A source can be revised without retraining a model. Existing lab computers can reuse the Windows distribution, and students can search documentation or run supported local checks without a cloud request. Optional live sessions add network traffic and external computation. Before scaling deployment, a lab should record the mix of offline and online sessions, duration of media use and local resource readings. These figures would permit a defensible sustainability comparison.
+## B.2 Team Roles
+@Table AN.2  Team contribution statement for confirmation
+Student | Enrolment | Proposed responsibility
+Saksham Sooden | 9923103127 | Lead contributor. Overall architecture, end-to-end diagnostic workflow, desktop approval integration and release coordination.
+Isha Shukla | 9923103128 | Supporting contribution. Workspace evidence organisation, source attribution and review of lab examples.
+Sanyam Jindal | 9923103123 | Supporting contribution. Test-case preparation, regression verification and demonstration documentation.
+Saksham carries the largest overall responsibility. The table records a qualitative division of work. Individual time records were not supplied. Each team member should verify the task descriptions before signing.
+## B.3 Similarity Report
+Official Turnitin summary to be attached after the department processes the final manuscript. The submission copy should include the report identifier, processing date and reported similarity percentage. Only the institution-issued result should be entered here.

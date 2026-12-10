@@ -1,0 +1,252 @@
+{
+  "references": {
+    "Python · sys.executable": "https://docs.python.org/3/library/sys.html#sys.executable",
+    "Git · git rev-parse": "https://git-scm.com/docs/git-rev-parse#Documentation/git-rev-parse.txt---show-toplevel",
+    "Git · git status": "https://git-scm.com/docs/git-status",
+    "Python · pathlib": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.is_file",
+    "pip · install -r": "https://pip.pypa.io/en/stable/cli/pip_install/#cmdoption-r",
+    "Git · git remote": "https://git-scm.com/docs/git-remote",
+    "Python · Indentation": "https://docs.python.org/3/reference/lexical_analysis.html#indentation",
+    "Python · JSON command line": "https://docs.python.org/3/library/json.html#command-line-interface"
+  },
+  "guides": [
+    {
+      "id": "interpreter",
+      "tool": "Python",
+      "title": "Python cannot import a module",
+      "diagnosis": "Python could not find the requested module. If you already installed it, compare the interpreter used by your editor with the one used for installation.",
+      "patterns": [
+        "modulenotfounderror",
+        "no module named"
+      ],
+      "aliases": [
+        "pip installed package import fails",
+        "package missing in ide",
+        "interpreter mismatch",
+        "module missing"
+      ],
+      "steps": [
+        {
+          "instruction": "Run this in the IDE that shows the error.",
+          "code": "import sys\nprint(sys.executable)",
+          "expected": "An absolute path to the Python executable used by the IDE.",
+          "evidence": "Python exposes the current executable through sys.executable. Running this inside the IDE identifies the interpreter that actually attempted the import.",
+          "reference": "Python · sys.executable",
+          "document": "py-library-sys",
+          "sections": [
+            "sys.executable"
+          ]
+        },
+        {
+          "instruction": "Use the Python command from the terminal where you installed the package.",
+          "code": "python -c \"import sys; print(sys.executable)\"",
+          "expected": "Compare this path with the IDE output.",
+          "evidence": "A terminal command can resolve to another Python installation. Comparing both executable paths distinguishes an interpreter mismatch from a missing package in the same environment.",
+          "reference": "Python · sys.executable",
+          "document": "py-library-sys",
+          "sections": [
+            "sys.executable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repo",
+      "tool": "Git",
+      "title": "Git cannot find the repository",
+      "diagnosis": "Git could not locate a working tree from this folder. Check the folder you opened.",
+      "patterns": [
+        "not a git repository",
+        "not a git repo"
+      ],
+      "aliases": [
+        "outside repository",
+        "repository folder missing",
+        "wrong git directory"
+      ],
+      "steps": [
+        {
+          "instruction": "Check whether the current directory is inside a working tree.",
+          "code": "git rev-parse --show-toplevel",
+          "expected": "Inside a working tree, Git prints its root directory.",
+          "evidence": "Git searches the current directory and its parents for a working tree. rev-parse --show-toplevel reports the root when one is found.",
+          "reference": "Git · git rev-parse",
+          "document": "git-rev-parse",
+          "sections": [
+            "git-rev-parse --show-toplevel"
+          ]
+        },
+        {
+          "instruction": "Open the cloned project folder in your terminal and repeat the check.",
+          "code": "git status",
+          "expected": "The output identifies the branch and working tree status.",
+          "evidence": "Changing to a directory inside the existing clone lets Git read its metadata. git status reports the branch and the state of that working tree.",
+          "reference": "Git · git status",
+          "document": "git-status",
+          "sections": [
+            "git-status · Description",
+            "git-status --branch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "tool": "pip",
+      "title": "pip cannot open a requirements file",
+      "diagnosis": "Check the file path supplied to pip. A relative path starts in the terminal’s current directory.",
+      "patterns": [
+        "could not open requirements file",
+        "could not find requirements.txt"
+      ],
+      "aliases": [
+        "missing requirements file",
+        "requirements.txt missing",
+        "requirements file not found"
+      ],
+      "steps": [
+        {
+          "instruction": "Replace requirements.txt with the path from your error, then check where Python is looking.",
+          "code": "python -c \"from pathlib import Path; print(Path.cwd()); print(Path('requirements.txt').is_file())\"",
+          "expected": "True means the file exists at the supplied location.",
+          "evidence": "A relative file name is interpreted from the working directory. Path.cwd and Path.is_file let you inspect both assumptions independently.",
+          "reference": "Python · pathlib",
+          "document": "py-library-pathlib",
+          "sections": [
+            "classmethod Path.cwd()",
+            "Path.is_file()"
+          ]
+        },
+        {
+          "instruction": "Once you locate the project's intended requirements file, pass that path to pip. Replace requirements.txt below with the actual path.",
+          "code": "python -m pip install -r requirements.txt",
+          "expected": "pip reads the file and reports installation results.",
+          "evidence": "The -r option reads package requirements from the supplied file path. Run pip from the file's directory or pass its actual path.",
+          "reference": "pip · install -r",
+          "document": "pip-install",
+          "sections": [
+            "pip install -r, --requirement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "tool": "Git",
+      "title": "The Git remote name is already in use",
+      "diagnosis": "This repository already has a remote named origin. Check its destination before making a change.",
+      "patterns": [
+        "remote origin already exists"
+      ],
+      "aliases": [
+        "duplicate remote",
+        "origin exists",
+        "remote already configured"
+      ],
+      "steps": [
+        {
+          "instruction": "Inspect its fetch and push URLs.",
+          "code": "git remote -v",
+          "expected": "A line beginning with origin shows its destination.",
+          "evidence": "Remote names are unique within a repository. git remote -v lists the URLs already assigned to those names.",
+          "reference": "Git · git remote",
+          "document": "git-remote",
+          "sections": [
+            "git-remote --verbose"
+          ]
+        },
+        {
+          "instruction": "If the URL already points to your project, continue using origin. If you need a second destination, give it a different remote name.",
+          "code": "git remote get-url origin",
+          "expected": "The reported URL identifies the existing destination.",
+          "evidence": "git remote get-url returns the current destination. An existing origin can be reused when it already points to the desired repository.",
+          "reference": "Git · git remote",
+          "document": "git-remote",
+          "sections": [
+            "git-remote get-url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indent",
+      "tool": "Python",
+      "title": "Python cannot parse the indentation",
+      "diagnosis": "Check the block around the reported line for missing indentation or mixed tabs and spaces.",
+      "patterns": [
+        "indentationerror",
+        "taberror",
+        "inconsistent use of tabs"
+      ],
+      "aliases": [
+        "mixed tabs and spaces",
+        "expected an indented block",
+        "unexpected indent"
+      ],
+      "steps": [
+        {
+          "instruction": "Open the file at the line shown in the traceback. Turn on visible whitespace and inspect the preceding block.",
+          "code": "",
+          "expected": "The block opener and its indented statements are visible.",
+          "evidence": "Python uses leading whitespace to group statements. The parser can report a line adjacent to the indentation that caused the failure.",
+          "reference": "Python · Indentation",
+          "document": "py-reference-lexical_analysis",
+          "sections": [
+            "2.1.8. Indentation"
+          ]
+        },
+        {
+          "instruction": "Use consistent spaces for the block, save the file, and run it again in the same interpreter.",
+          "code": "",
+          "expected": "Execution proceeds beyond the original indentation error.",
+          "evidence": "Statements in the same block must align consistently. A successful rerun past the reported line verifies that the parser accepted that block.",
+          "reference": "Python · Indentation",
+          "document": "py-reference-lexical_analysis",
+          "sections": [
+            "2.1.8. Indentation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "tool": "Python",
+      "title": "Python cannot parse the JSON input",
+      "diagnosis": "The parser stopped at a token it could not read. Validate the same input to locate the line and column.",
+      "patterns": [
+        "jsondecodeerror",
+        "expecting property name enclosed in double quotes"
+      ],
+      "aliases": [
+        "invalid json",
+        "json syntax error",
+        "malformed json"
+      ],
+      "steps": [
+        {
+          "instruction": "Check the file with Python's JSON validator. Replace data.json with your file name.",
+          "code": "python -m json.tool data.json",
+          "expected": "Invalid JSON produces a line and column number.",
+          "evidence": "JSON requires double quotes around object keys and has its own syntax for separators. The JSON validator reports where parsing first fails.",
+          "reference": "Python · JSON command line",
+          "document": "py-library-json",
+          "sections": [
+            "Command Line Interface",
+            "exception json.JSONDecodeError(msg, doc, pos)"
+          ]
+        },
+        {
+          "instruction": "Correct the identified JSON syntax and rerun the validator.",
+          "code": "python -m json.tool data.json",
+          "expected": "The command prints formatted JSON when the input parses.",
+          "evidence": "The json.tool module parses its input before formatting it. Formatted output confirms syntactic validity of that input.",
+          "reference": "Python · JSON command line",
+          "document": "py-library-json",
+          "sections": [
+            "Command Line Interface"
+          ]
+        }
+      ]
+    }
+  ]
+}
